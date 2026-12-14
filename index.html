@@ -71,6 +71,8 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
     <h4 data-i="theme"></h4><div class="seg2" id="segTheme"><button data-t="dark" data-i="dark"></button><button data-t="light" data-i="light"></button></div>
     <h4 data-i="baseColor"></h4><div class="sw" id="sw"></div><p id="baseHint"></p>
     <button class="tog" id="bFaces2"><span data-i="facesLbl"></span><i></i></button>
+    <button class="tog" id="bCat"><span data-i="catLbl"></span><i></i></button>
+    <button class="tog" id="bAnim"><span data-i="animLbl"></span><i></i></button>
   </div>
 </header>
 
@@ -104,6 +106,40 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #view{flex:1;position:relative;min-height:340px;touch-action:none;cursor:grab}
 #view:active{cursor:grabbing}
 #view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cat{position:absolute;left:6px;bottom:0;width:140px;z-index:2;cursor:pointer;touch-action:manipulation}
+#view.tight .dock{left:auto;right:12px;transform:none}
+#view.tiny .cat{width:92px;bottom:70px;left:4px}
+.cat svg{display:block;width:100%;overflow:visible}
+.cat.off{display:none}
+.cat .tail{transform-box:fill-box;transform-origin:5% 100%;animation:tail 3.4s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+.cat .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 5.3s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+.cat .pup{transform-box:fill-box;transform-origin:center;transition:transform .3s}
+.cat.look .pup{transform:translateX(2.8px) scaleX(1.2)}.cat.tL .pup,.cat.tR .pup{transform:scaleX(.85)}
+.cat .earL,.cat .earR{transform-box:fill-box;transition:transform .14s ease-out}
+.cat .earL{transform-origin:85% 100%}.cat .earR{transform-origin:15% 100%}
+.cat.eL .earL{transform:rotate(-9deg)}.cat.eR .earR{transform:rotate(9deg)}
+.cat.look .earL,.cat.look .earR{transform:rotate(7deg)}
+.cat.pet .earL{transform:rotate(-14deg)}.cat.pet .earR{transform:rotate(14deg)}
+.cat .wh{transform-box:fill-box;transform-origin:center;transition:transform .12s}.cat.tL .wh,.cat.tR .wh{transform:scaleY(1.18)}
+.cat .armL,.cat .armR,.cat .handL,.cat .handR{transform-box:fill-box;transition:transform .11s ease-out}
+.cat .armL,.cat .armR{transform-origin:50% 100%}.cat .handL,.cat .handR{transform-origin:50% 50%}
+.cat.tL .armL,.cat.tR .armR{transform:scaleY(1.26)}.cat.tL .handL,.cat.tR .handR{transform:translateY(-8px)}
+.cat .beans{opacity:0}
+.cat .mini{transform-box:fill-box;transform-origin:center;transition:transform .18s ease-out}
+.cat.wigA .mini{transform:rotate(-9deg)}.cat.wigB .mini{transform:rotate(9deg)}.cat.spin .mini{transform:rotate(-28deg) scale(1.06)}
+.cat .happy,.cat .heart,.cat .spark{opacity:0}
+.cat .heart,.cat .spark{transform-box:fill-box;transform-origin:center}
+.cat.pet .eyes{opacity:0}.cat.pet .happy{opacity:1}.cat.pet .heart{animation:pop 1.1s ease}
+.cat.yay .cb{animation:hop .9s ease}.cat.yay .spark{animation:pop 1s ease}.cat.yay .eyes{opacity:0}.cat.yay .happy{opacity:1}
+.cat.yay .handL{animation:waveL .9s ease}.cat.yay .handR{animation:waveR .9s ease}.cat.yay .armL,.cat.yay .armR{animation:armUp .9s ease}.cat.yay .beans{animation:beans .9s ease}
+@keyframes waveL{0%,100%{transform:none}25%,70%{transform:translate(-3px,-22px) rotate(-14deg)}}
+@keyframes waveR{0%,100%{transform:none}25%,70%{transform:translate(3px,-22px) rotate(14deg)}}
+@keyframes armUp{0%,100%{transform:none}25%,70%{transform:scaleY(1.68)}}
+@keyframes beans{0%,100%{opacity:0}25%,70%{opacity:1}}
+@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-12px)}60%{transform:translateY(0)}78%{transform:translateY(-4px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.2) translateY(-8px)}}
 .floor{position:absolute;left:50%;bottom:100px;width:min(38%,280px);height:26px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);pointer-events:none}
 :root[data-ui=light] .floor{background:radial-gradient(closest-side,rgba(0,0,0,.16),transparent)}
 .mv{position:absolute;left:28px;top:24px;pointer-events:none;max-width:58%}
@@ -131,6 +167,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ib.play{width:54px;background:var(--acc);color:#0a0a0b}
 .ib.play:hover{filter:brightness(1.06)}
 .ib.off{color:var(--bg);background:var(--ink)}
+.spdsel{height:44px;border:0;border-radius:10px;background:var(--s3);color:var(--ink);font:500 13px var(--mono);padding:0 6px 0 10px;cursor:pointer}
 .spd{display:flex;gap:2px}
 .spd button{border:0;background:none;color:var(--dim);height:44px;min-width:40px;padding:0 6px;border-radius:10px;font-size:12.5px;font-family:var(--mono)}
 .spd button[aria-pressed=true]{color:var(--ink);background:var(--s3)}
@@ -152,6 +189,54 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 <section class="stage" aria-label="3D">
   <div id="view">
     <div class="floor"></div>
+    <div class="cat" id="cat" title="Magu"><svg viewBox="0 0 160 132" aria-hidden="true">
+      <defs><linearGradient id="kFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4a97f"/><stop offset=".55" stop-color="#e8cfb0"/><stop offset="1" stop-color="#f3e4cf"/></linearGradient>
+        <linearGradient id="kMask" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a08877"/><stop offset="1" stop-color="#c4b2a2"/></linearGradient>
+        <radialGradient id="kIris" cx=".42" cy=".36" r=".7"><stop offset="0" stop-color="#c3dcfa"/><stop offset=".45" stop-color="#6b9be0"/><stop offset="1" stop-color="#22417a"/></radialGradient>
+        <linearGradient id="kEar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f6c3ca"/><stop offset="1" stop-color="#d98e9c"/></linearGradient>
+        <linearGradient id="kTail" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9b7458"/><stop offset="1" stop-color="#5d4332"/></linearGradient></defs>
+      <g class="cb">
+        <g class="tail"><path d="M126 130C146 124 156 98 150 74C147 62 140 56 134 60" fill="none" stroke="#3a2c24" stroke-width="20" stroke-linecap="round"/><path d="M126 130C146 124 156 98 150 74C147 62 140 56 134 60" fill="none" stroke="url(#kTail)" stroke-width="15" stroke-linecap="round"/><path d="M146 108l6-2M150 92l6-1M149 78l6-3M140 63l4-5" stroke="#3a2c24" stroke-width="1.6" stroke-linecap="round"/></g>
+        <path d="M12 132C8 92 36 68 80 66C124 68 152 92 148 132Z" fill="url(#kFur)" stroke="#3a2c24" stroke-width="2.4"/>
+        <path d="M46 132C44 110 54 94 64 90Q71 97 80 92Q89 97 96 90C106 94 116 110 114 132Z" fill="#fbf8f4"/>
+        <path d="M18 112l-5 2M142 112l5 2M70 118l-2 4M90 118l2 4" stroke="#3a2c24" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+        <path d="M34 80C31 96 39 110 50 113Q57 121 66 114Q73 122 80 115Q87 122 94 114Q103 121 110 113C121 110 129 96 126 80Z" fill="#fbf8f4" stroke="#3a2c24" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M44 100q2 4 1 8M116 100q-2 4-1 8M50 94q2 3 2 6M110 94q-2 3-2 6" stroke="#e2d8cc" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                <g class="earL"><path d="M40 46C36 32 31 18 32 9Q33 3 39 5C48 10 58 17 68 27Z" fill="#a08877" stroke="#3a2c24" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 9Q33 3 39 5L45 9.5L35 15Z" fill="#5d4a3d"/><path d="M43 39C40 29 37 20 38.5 13C46 17 53 22 60 29Z" fill="url(#kEar)"/><path d="M45 36q-2-6 -6-11M49 35q-1-7 -4-12M53 33q0-6 -2-10" stroke="#fbf8f4" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M33 7l-2-4M35.5 5.5l-.4-4.5M38 5l1-4" stroke="#4a3a30" stroke-width="1.6" stroke-linecap="round"/></g><g class="earR"><path d="M120 46C124 32 129 18 128 9Q127 3 121 5C112 10 102 17 92 27Z" fill="#a08877" stroke="#3a2c24" stroke-width="2.4" stroke-linejoin="round"/><path d="M128 9Q127 3 121 5L115 9.5L125 15Z" fill="#5d4a3d"/><path d="M117 39C120 29 123 20 121.5 13C114 17 107 22 100 29Z" fill="url(#kEar)"/><path d="M115 36q2-6 6-11M111 35q1-7 4-12M107 33q0-6 2-10" stroke="#fbf8f4" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M127 7l2-4M124.5 5.5l.4-4.5M122 5l-1-4" stroke="#4a3a30" stroke-width="1.6" stroke-linecap="round"/></g>
+        <path d="M80 18C112 18 128 36 128 56C128 63 132 70 127 77C120 90 101 96 80 96C59 96 40 90 33 77C28 70 32 63 32 56C32 36 48 18 80 18Z" fill="url(#kMask)" stroke="#3a2c24" stroke-width="2.4"/>
+        <path d="M33 70l-6 1M34 77l-5 4M127 70l6 1M126 77l5 4" stroke="#3a2c24" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M80 42C86 51 95 62 108 70C106 85 95 94 80 94C65 94 54 85 52 70C65 62 74 51 80 42Z" fill="#fbf8f4"/>
+        <path d="M80 22v15M72 24l2 11M88 24l-2 11M63 28l4 9M97 28l-4 9" stroke="#5d4a3d" stroke-width="2.6" stroke-linecap="round"/>
+        <g class="eyes"><clipPath id="kcL"><ellipse cx="63" cy="61" rx="10.6" ry="11.6"/></clipPath>
+          <ellipse cx="63" cy="61" rx="10.6" ry="11.6" fill="url(#kIris)"/>
+          <g clip-path="url(#kcL)"><ellipse cx="63" cy="61" rx="10.6" ry="11.6" fill="none" stroke="#1b3566" stroke-width="3" opacity=".55"/>
+            <g class="pup"><ellipse cx="63" cy="62" rx="3.7" ry="7" fill="#0b0e14"/></g>
+            <circle cx="59.2" cy="56.2" r="3.3" fill="#fff"/><circle cx="66.6" cy="65.6" r="1.5" fill="#fff" opacity=".85"/><circle cx="67.6" cy="55.6" r=".9" fill="#fff" opacity=".7"/>
+            <rect class="lid" x="51" y="48" width="24" height="26" fill="#a99282"/></g>
+          <ellipse cx="63" cy="61" rx="10.6" ry="11.6" fill="none" stroke="#2a2420" stroke-width="1.6"/>
+          <path d="M52.4 59.5A10.6 11.6 0 0 1 73.6 59.5" fill="none" stroke="#2a2420" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M52.4 58.5l-4.5 -2.4" stroke="#2a2420" stroke-width="2.4" stroke-linecap="round"/><clipPath id="kcR"><ellipse cx="97" cy="61" rx="10.6" ry="11.6"/></clipPath>
+          <ellipse cx="97" cy="61" rx="10.6" ry="11.6" fill="url(#kIris)"/>
+          <g clip-path="url(#kcR)"><ellipse cx="97" cy="61" rx="10.6" ry="11.6" fill="none" stroke="#1b3566" stroke-width="3" opacity=".55"/>
+            <g class="pup"><ellipse cx="97" cy="62" rx="3.7" ry="7" fill="#0b0e14"/></g>
+            <circle cx="93.2" cy="56.2" r="3.3" fill="#fff"/><circle cx="100.6" cy="65.6" r="1.5" fill="#fff" opacity=".85"/><circle cx="101.6" cy="55.6" r=".9" fill="#fff" opacity=".7"/>
+            <rect class="lid" x="85" y="48" width="24" height="26" fill="#a99282"/></g>
+          <ellipse cx="97" cy="61" rx="10.6" ry="11.6" fill="none" stroke="#2a2420" stroke-width="1.6"/>
+          <path d="M86.4 59.5A10.6 11.6 0 0 1 107.6 59.5" fill="none" stroke="#2a2420" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M107.6 58.5l4.5 -2.4" stroke="#2a2420" stroke-width="2.4" stroke-linecap="round"/></g>
+        <path class="happy" d="M54 63q9-9 18 0M88 63q9-9 18 0" stroke="#2a2420" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="54" cy="76" rx="5" ry="2.6" fill="#f2a2b1" opacity=".35"/><ellipse cx="106" cy="76" rx="5" ry="2.6" fill="#f2a2b1" opacity=".35"/>
+        <path d="M75.5 75h9q-1 4.5-4.5 5.5q-3.5-1-4.5-5.5Z" fill="#e9a3aa" stroke="#3a2c24" stroke-width="1"/>
+        <path d="M80 80.5v2.5M80 83q-3.5 3.5-7 1M80 83q3.5 3.5 7 1" stroke="#3a2c24" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <g class="wh"><path d="M66 79l-28-5M66 83l-28 3M94 79l28-5M94 83l28 3" stroke="#fffaf3" stroke-width="1.1" opacity=".85"/></g>
+        <g transform="translate(80 112)"><g class="mini" id="mini"></g></g>
+        <g class="pawL"><g class="armL"><path d="M38 132C38 117 42 106 51 100L63 103C57 110 54 120 55 132Z" fill="#f1e1cc" stroke="#3a2c24" stroke-width="2"/></g><g class="handL"><path d="M45 106C44 101 46 97 49 97C50 94 53 93 55 95C57 93 60 94 61 96C64 95 67 98 67 102C68 108 63 112 56 112C49 112 45 110 45 106Z" fill="#fbf8f4" stroke="#3a2c24" stroke-width="2" stroke-linejoin="round"/><path d="M50 97.5v3.5M56 95.5v4.5M61.5 97v3.5" stroke="#3a2c24" stroke-width="1.3" stroke-linecap="round"/><g class="beans"><ellipse cx="56" cy="106" rx="4.4" ry="3.4" fill="#f2a2b1"/><circle cx="50.5" cy="100.5" r="2" fill="#f2a2b1"/><circle cx="56" cy="99" r="2" fill="#f2a2b1"/><circle cx="61.5" cy="100.5" r="2" fill="#f2a2b1"/></g></g></g><g class="pawR"><g class="armR"><path d="M122 132C122 117 118 106 109 100L97 103C103 110 106 120 105 132Z" fill="#f1e1cc" stroke="#3a2c24" stroke-width="2"/></g><g class="handR"><path d="M93 106C92 101 94 97 97 97C98 94 101 93 103 95C105 93 108 94 109 96C112 95 115 98 115 102C116 108 111 112 104 112C97 112 93 110 93 106Z" fill="#fbf8f4" stroke="#3a2c24" stroke-width="2" stroke-linejoin="round"/><path d="M98 97.5v3.5M104 95.5v4.5M109.5 97v3.5" stroke="#3a2c24" stroke-width="1.3" stroke-linecap="round"/><g class="beans"><ellipse cx="104" cy="106" rx="4.4" ry="3.4" fill="#f2a2b1"/><circle cx="98.5" cy="100.5" r="2" fill="#f2a2b1"/><circle cx="104" cy="99" r="2" fill="#f2a2b1"/><circle cx="109.5" cy="100.5" r="2" fill="#f2a2b1"/></g></g></g>
+        <path class="heart" d="M80 4c-3-4-9-1-6 3l6 5 6-5c3-4-3-7-6-3z" fill="#f08ca3"/>
+        <g transform="translate(14 36)"><path class="spark" d="M0-6L1.5-1.5 6 0 1.5 1.5 0 6-1.5 1.5-6 0-1.5-1.5Z" fill="#ffd400"/></g>
+        <g transform="translate(146 26)"><path class="spark" d="M0-6L1.5-1.5 6 0 1.5 1.5 0 6-1.5 1.5-6 0-1.5-1.5Z" fill="#ffd400"/></g>
+        <g transform="translate(20 70)"><path class="spark" d="M0-4L1-1 4 0 1 1 0 4-1 1-4 0-1-1Z" fill="#ffd400"/></g>
+      </g></svg></div>
+
     <div class="mv"><small id="mvN"> </small><b id="mvB">·</b><span id="mvS"> </span></div>
     <div class="chips"><div class="pill" id="legend"><i></i><span data-i="legend"></span></div><div class="pill" id="focusLeg"><i class="sq t"></i><span data-i="legT"></span><i class="sq h"></i><span data-i="legH"></span><i class="sq s"></i><span data-i="legS"></span></div><div class="pill" id="outPill"></div><div class="pill" id="followPill"></div></div>
     <div class="badge" id="badge"></div>
@@ -162,7 +247,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
         <button class="ib play" id="bPlay" data-ia="aPlay"><svg viewBox="0 0 24 24" fill="currentColor" id="playIco"><path d="M7.5 5v14l11.5-7z"/></svg></button>
         <button class="ib" id="bFwd" data-ia="aFwd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.8 5H18v14h-2.2zM5 5v14l9.5-7z"/></svg></button>
         <div class="sep"></div>
-        <div class="spd" role="group"><button data-s="0.5" aria-pressed="false">.5×</button><button data-s="1" aria-pressed="true">1×</button><button data-s="2" aria-pressed="false">2×</button></div>
+        <select class="spdsel" id="spdSel" data-ia="speedLbl"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1">1×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="3">3×</option></select>
         <div class="sep"></div>
       </div>
       <button class="ib" id="bFocus" data-ia="focus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="9" y="9" width="6" height="6" rx="1.2"/></svg></button>
@@ -495,9 +580,9 @@ const fcol=f=>PAL[FC[f]],GRAY='#3d4048';
 /* ================= i18n ================= */
 const CN={pt:{w:'branco',y:'amarelo',g:'verde',b:'azul',r:'vermelho',o:'laranja'},en:{w:'white',y:'yellow',g:'green',b:'blue',r:'red',o:'orange'}};
 const S={pt:{tabLearn:'Aprender',tabAlgs:'Algoritmos',tabTrain:'Treino',settings:'Preferências',lang:'Idioma',theme:'Tema',dark:'Escuro',light:'Claro',baseColor:'Cor da base',baseHint:'Base: {B} · Topo: {T}. A etapa 1 começa por esta cor.',facesLbl:'Letras das faces',legend:'Não importa agora',cases:'Casos',attention:'Atenção',algorithm:'Algoritmo',markDone:'Marcar como concluída',doneLbl:'Concluída',next:'Próxima lição',start:'Início',startHint:'Aperte play ou avance um movimento',moves:'{n} movimentos',moveOf:'Movimento {i} de {n}',solved:'Resolvido',ready:'Pronto',tapMove:'Toque num movimento para ver o giro',scrToStart:'Embaralhe para começar',scrambled:'Embaralhado',yourMoves:'Seus últimos movimentos',emptyPad:'Toque num movimento ao lado ou use o teclado.',undo:'Desfazer',reset:'Resetar',scramble:'Embaralhar',movesH:'Movimentos',progress:'{d} de {n} lições',progressT:'Seu progresso',aReset:'Voltar ao início',aBack:'Movimento anterior',aPlay:'Play',aPause:'Pausar',aFwd:'Próximo movimento',aCenter:'Centralizar o cubo',
- algsTitle:'Todos os algoritmos',algsLead:'O método iniciante resolve o 3x3 com 7 algoritmos. O intermediário troca as etapas 4 a 7 por 16 algoritmos que resolvem o último andar em 4 olhadas. Ative o modo estudo para testar sua memória.',study:'Modo estudo',reveal:'Toque para revelar',seeCube:'Ver no cubo',stA:'algoritmos no iniciante',stB:'no intermediário',stC:'no 2x2',rows:['Direita','Esquerda','Topo','Base','Frente','Trás','Meio','Direita dupla','Frente dupla','Cubo inteiro','Topo duplo'],tabSpeed:'Speedrun',scrOfficial:'Embaralhamento oficial',copy:'Copiar',copied:'Copiado',newScr:'Novo',scrHint:'Embaralhe com o branco em cima e o verde na frente, como nos campeonatos. Para resolver como no app, vire o cubo com o branco para baixo.',timer:'Cronômetro',best:'Melhor',solution:'Solução',showSol:'Ver solução',solving:'Calculando… Na primeira vez o solucionador leva alguns segundos.',shortT:'Solução curta',shortSub2:'Ótima: a menor possível',shortSub3:'Algoritmo de Kociemba',methodT:'Pelo método',methodSub:'Etapa por etapa, como nas lições',undoT:'Desfazer o embaralhamento',undoSub:'Solucionador por método chega com as lições de redução',stagesH:'Etapas',scrambledT:'Embaralhado',copyHint:'Copie o embaralhamento para o seu cubo',srEmpty:'Toque em “Ver solução” para assistir ao replay aqui.',soonT:'Lições de 4x4 e 5x5 em breve',soonD:'O método de redução (centros, pares de arestas e paridades) vem na próxima versão. Por enquanto, use o Treino e o Speedrun.',algsLead2:'O 2x2 usa os mesmos 3 algoritmos de cantos do 3x3: primeira camada, cantos no lugar e girar os cantos.',kocErr:'Não deu para carregar o solucionador curto agora. A solução pelo método continua disponível.',tm_idle:'Toque no botão ou aperte Espaço para começar os 15 s de inspeção.',tm_insp:'Inspecione o cubo. Segure Espaço (ou o botão) até ficar verde.',tm_hold:'Segure…',tm_ready:'Solte para começar!',tm_run:'Aperte qualquer tecla ou toque para parar.',tm_done:'Tempo registrado. Gere um novo embaralhamento ou veja a solução.',tb_idle:'Iniciar inspeção',tb_insp:'Segure para começar',tb_hold:'Segure…',tb_ready:'Solte!',tb_run:'Parar',tb_done:'Nova inspeção',focus:'Foco: ver o que o algoritmo mexe',legT:'Alvo',legH:'Sai e volta',legS:'Não mexe',outN:'<b>{n}</b> fora do lugar, vão voltar',outN1:'<b>1</b> fora do lugar, vai voltar',allIn:'<b>0</b> peças fora do lugar',following:'Seguindo {p} · agora: {w}',explainH:'O que o algoritmo faz',exFree:'Outras <b>{x}</b> peças em cinza também se mexem: como ainda não importam, o algoritmo usa essas peças para trabalhar sem bagunçar o resto.',exSum:'Muda <b>{t}</b> peças. <b>{h}</b> saem do lugar e voltam. <b>{s}</b> nem se mexem.',exHint:'Ative o Foco para ver isso no cubo. Toque numa peça para segui-la.',twist:'gira no lugar',flip:'inverte no lugar',more:'+{n} peças',corner:'canto',edgeN:'aresta',center:'centro'},
+ algsTitle:'Todos os algoritmos',algsLead:'O método iniciante resolve o 3x3 com 7 algoritmos. O intermediário troca as etapas 4 a 7 por 16 algoritmos que resolvem o último andar em 4 olhadas. Ative o modo estudo para testar sua memória.',study:'Modo estudo',reveal:'Toque para revelar',seeCube:'Ver no cubo',stA:'algoritmos no iniciante',stB:'no intermediário',stC:'no 2x2',rows:['Direita','Esquerda','Topo','Base','Frente','Trás','Meio','Direita dupla','Frente dupla','Cubo inteiro','Topo duplo'],tabSpeed:'Speedrun',catLbl:'Mascote',animLbl:'Animar movimentos',speedLbl:'Velocidade',scrOfficial:'Embaralhamento oficial',copy:'Copiar',copied:'Copiado',newScr:'Novo',scrHint:'Embaralhe com o branco em cima e o verde na frente, como nos campeonatos. Para resolver como no app, vire o cubo com o branco para baixo.',timer:'Cronômetro',best:'Melhor',solution:'Solução',showSol:'Ver solução',solving:'Calculando… Na primeira vez o solucionador leva alguns segundos.',shortT:'Solução curta',shortSub2:'Ótima: a menor possível',shortSub3:'Algoritmo de Kociemba',methodT:'Pelo método',methodSub:'Etapa por etapa, como nas lições',undoT:'Desfazer o embaralhamento',undoSub:'Solucionador por método chega com as lições de redução',stagesH:'Etapas',scrambledT:'Embaralhado',copyHint:'Copie o embaralhamento para o seu cubo',srEmpty:'Toque em “Ver solução” para assistir ao replay aqui.',soonT:'Lições de 4x4 e 5x5 em breve',soonD:'O método de redução (centros, pares de arestas e paridades) vem na próxima versão. Por enquanto, use o Treino e o Speedrun.',algsLead2:'O 2x2 usa os mesmos 3 algoritmos de cantos do 3x3: primeira camada, cantos no lugar e girar os cantos.',kocErr:'Não deu para carregar o solucionador curto agora. A solução pelo método continua disponível.',tm_idle:'Toque no botão ou aperte Espaço para começar os 15 s de inspeção.',tm_insp:'Inspecione o cubo. Segure Espaço (ou o botão) até ficar verde.',tm_hold:'Segure…',tm_ready:'Solte para começar!',tm_run:'Aperte qualquer tecla ou toque para parar.',tm_done:'Tempo registrado. Gere um novo embaralhamento ou veja a solução.',tb_idle:'Iniciar inspeção',tb_insp:'Segure para começar',tb_hold:'Segure…',tb_ready:'Solte!',tb_run:'Parar',tb_done:'Nova inspeção',focus:'Foco: ver o que o algoritmo mexe',legT:'Alvo',legH:'Sai e volta',legS:'Não mexe',outN:'<b>{n}</b> fora do lugar, vão voltar',outN1:'<b>1</b> fora do lugar, vai voltar',allIn:'<b>0</b> peças fora do lugar',following:'Seguindo {p} · agora: {w}',explainH:'O que o algoritmo faz',exFree:'Outras <b>{x}</b> peças em cinza também se mexem: como ainda não importam, o algoritmo usa essas peças para trabalhar sem bagunçar o resto.',exSum:'Muda <b>{t}</b> peças. <b>{h}</b> saem do lugar e voltam. <b>{s}</b> nem se mexem.',exHint:'Ative o Foco para ver isso no cubo. Toque numa peça para segui-la.',twist:'gira no lugar',flip:'inverte no lugar',more:'+{n} peças',corner:'canto',edgeN:'aresta',center:'centro'},
  en:{tabLearn:'Learn',tabAlgs:'Algorithms',tabTrain:'Practice',settings:'Preferences',lang:'Language',theme:'Theme',dark:'Dark',light:'Light',baseColor:'Base color',baseHint:'Base: {B} · Top: {T}. Step 1 starts with this color.',facesLbl:'Face letters',legend:'Not relevant now',cases:'Cases',attention:'Watch out',algorithm:'Algorithm',markDone:'Mark as done',doneLbl:'Done',next:'Next lesson',start:'Start',startHint:'Press play or step forward',moves:'{n} moves',moveOf:'Move {i} of {n}',solved:'Solved',ready:'Ready',tapMove:'Tap a move to see the turn',scrToStart:'Scramble to start',scrambled:'Scrambled',yourMoves:'Your last moves',emptyPad:'Tap a move or use the keyboard.',undo:'Undo',reset:'Reset',scramble:'Scramble',movesH:'Moves',progress:'{d} of {n} lessons',progressT:'Your progress',aReset:'Back to start',aBack:'Previous move',aPlay:'Play',aPause:'Pause',aFwd:'Next move',aCenter:'Center the cube',
- algsTitle:'All algorithms',algsLead:'The beginner method solves the 3x3 with 7 algorithms. The intermediate path replaces steps 4 to 7 with 16 algorithms that solve the last layer in 4 looks. Turn on study mode to test your memory.',study:'Study mode',reveal:'Tap to reveal',seeCube:'Show on cube',stA:'beginner algorithms',stB:'intermediate',stC:'for the 2x2',rows:['Right','Left','Up','Down','Front','Back','Middle','Wide right','Wide front','Whole cube','Wide up'],tabSpeed:'Speedrun',scrOfficial:'Official scramble',copy:'Copy',copied:'Copied',newScr:'New',scrHint:'Scramble with white on top and green in front, as in competitions. To solve like in the app, turn the cube so white is on the bottom.',timer:'Timer',best:'Best',solution:'Solution',showSol:'Show solution',solving:'Solving… The first time, the solver takes a few seconds.',shortT:'Short solution',shortSub2:'Optimal: the shortest possible',shortSub3:'Kociemba algorithm',methodT:'By the method',methodSub:'Step by step, like the lessons',undoT:'Undo the scramble',undoSub:'A method solver comes with the reduction lessons',stagesH:'Stages',scrambledT:'Scrambled',copyHint:'Copy the scramble onto your cube',srEmpty:'Tap “Show solution” to watch the replay here.',soonT:'4x4 and 5x5 lessons coming soon',soonD:'The reduction method (centers, edge pairing and parity) comes in the next version. For now, use Practice and Speedrun.',algsLead2:'The 2x2 uses the same 3 corner algorithms as the 3x3: first layer, place corners and twist corners.',kocErr:'Couldn’t load the short solver right now. The method solution is still available.',tm_idle:'Tap the button or press Space to start the 15 s inspection.',tm_insp:'Inspect the cube. Hold Space (or the button) until it turns green.',tm_hold:'Hold…',tm_ready:'Release to start!',tm_run:'Press any key or tap to stop.',tm_done:'Time saved. Get a new scramble or see the solution.',tb_idle:'Start inspection',tb_insp:'Hold to start',tb_hold:'Hold…',tb_ready:'Release!',tb_run:'Stop',tb_done:'New inspection',focus:'Focus: see what the algorithm moves',legT:'Target',legH:'Leaves and returns',legS:'Untouched',outN:'<b>{n}</b> out of place, coming back',outN1:'<b>1</b> out of place, coming back',allIn:'<b>0</b> pieces out of place',following:'Following {p} · now: {w}',explainH:'What the algorithm does',exFree:'Another <b>{x}</b> gray pieces move too: since they don’t matter yet, the algorithm uses them as working space without breaking the rest.',exSum:'Changes <b>{t}</b> pieces. <b>{h}</b> leave and come back. <b>{s}</b> never move.',exHint:'Turn on Focus to see it on the cube. Tap a piece to follow it.',twist:'twists in place',flip:'flips in place',more:'+{n} pieces',corner:'corner',edgeN:'edge',center:'center'}};
+ algsTitle:'All algorithms',algsLead:'The beginner method solves the 3x3 with 7 algorithms. The intermediate path replaces steps 4 to 7 with 16 algorithms that solve the last layer in 4 looks. Turn on study mode to test your memory.',study:'Study mode',reveal:'Tap to reveal',seeCube:'Show on cube',stA:'beginner algorithms',stB:'intermediate',stC:'for the 2x2',rows:['Right','Left','Up','Down','Front','Back','Middle','Wide right','Wide front','Whole cube','Wide up'],tabSpeed:'Speedrun',catLbl:'Mascot',animLbl:'Animate moves',speedLbl:'Speed',scrOfficial:'Official scramble',copy:'Copy',copied:'Copied',newScr:'New',scrHint:'Scramble with white on top and green in front, as in competitions. To solve like in the app, turn the cube so white is on the bottom.',timer:'Timer',best:'Best',solution:'Solution',showSol:'Show solution',solving:'Solving… The first time, the solver takes a few seconds.',shortT:'Short solution',shortSub2:'Optimal: the shortest possible',shortSub3:'Kociemba algorithm',methodT:'By the method',methodSub:'Step by step, like the lessons',undoT:'Undo the scramble',undoSub:'A method solver comes with the reduction lessons',stagesH:'Stages',scrambledT:'Scrambled',copyHint:'Copy the scramble onto your cube',srEmpty:'Tap “Show solution” to watch the replay here.',soonT:'4x4 and 5x5 lessons coming soon',soonD:'The reduction method (centers, edge pairing and parity) comes in the next version. For now, use Practice and Speedrun.',algsLead2:'The 2x2 uses the same 3 corner algorithms as the 3x3: first layer, place corners and twist corners.',kocErr:'Couldn’t load the short solver right now. The method solution is still available.',tm_idle:'Tap the button or press Space to start the 15 s inspection.',tm_insp:'Inspect the cube. Hold Space (or the button) until it turns green.',tm_hold:'Hold…',tm_ready:'Release to start!',tm_run:'Press any key or tap to stop.',tm_done:'Time saved. Get a new scramble or see the solution.',tb_idle:'Start inspection',tb_insp:'Hold to start',tb_hold:'Hold…',tb_ready:'Release!',tb_run:'Stop',tb_done:'New inspection',focus:'Focus: see what the algorithm moves',legT:'Target',legH:'Leaves and returns',legS:'Untouched',outN:'<b>{n}</b> out of place, coming back',outN1:'<b>1</b> out of place, coming back',allIn:'<b>0</b> pieces out of place',following:'Following {p} · now: {w}',explainH:'What the algorithm does',exFree:'Another <b>{x}</b> gray pieces move too: since they don’t matter yet, the algorithm uses them as working space without breaking the rest.',exSum:'Changes <b>{t}</b> pieces. <b>{h}</b> leave and come back. <b>{s}</b> never move.',exHint:'Turn on Focus to see it on the cube. Tap a piece to follow it.',twist:'twists in place',flip:'flips in place',more:'+{n} pieces',corner:'corner',edgeN:'edge',center:'center'}};
 const MD={pt:{R:['Direita sobe pela frente','Direita desce pela frente','Direita'],L:['Esquerda desce pela frente','Esquerda sobe pela frente','Esquerda'],U:['Topo vai para a esquerda','Topo vai para a direita','Topo'],D:['Base vai para a direita','Base vai para a esquerda','Base'],F:['Frente gira no sentido horário','Frente gira no anti-horário','Frente'],B:['Trás gira no horário (visto de trás)','Trás gira no anti-horário (visto de trás)','Trás'],M:['Meio desce pela frente (como L)','Meio sobe pela frente','Meio'],r:['Direita e meio sobem pela frente','Direita e meio descem pela frente','Direita dupla'],f:['Frente e meio giram no horário','Frente e meio giram no anti-horário','Frente dupla'],x:['Cubo inteiro rola para trás (como R)','Cubo inteiro rola para a frente','Cubo inteiro'],y:['Cubo inteiro: frente vai para a esquerda','Cubo inteiro: frente vai para a direita','Cubo inteiro'],z:['Cubo inteiro gira no horário (como F)','Cubo inteiro gira no anti-horário','Cubo inteiro']},
  en:{R:['Right side goes up the front','Right side goes down the front','Right side'],L:['Left side goes down the front','Left side goes up the front','Left side'],U:['Top turns to the left','Top turns to the right','Top'],D:['Bottom turns to the right','Bottom turns to the left','Bottom'],F:['Front turns clockwise','Front turns counterclockwise','Front'],B:['Back turns clockwise (seen from behind)','Back turns counterclockwise (seen from behind)','Back'],M:['Middle goes down the front (like L)','Middle goes up the front','Middle'],r:['Right and middle go up the front','Right and middle go down the front','Wide right'],f:['Front and middle turn clockwise','Front and middle turn counterclockwise','Wide front'],x:['Whole cube rolls back (like R)','Whole cube rolls forward','Whole cube'],y:['Whole cube: front goes to the left','Whole cube: front goes to the right','Whole cube'],z:['Whole cube turns clockwise (like F)','Whole cube turns counterclockwise','Whole cube']}};
 let lang='pt';
@@ -606,7 +691,7 @@ lang=pref.lang||((navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':
 let theme=pref.theme||(document.documentElement.dataset.theme==='light'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');
 let base=pref.base||'w',faces=pref.faces!==false,study=false;
 setBase(base);
-const save=()=>{try{localStorage.setItem('cubo-progress',JSON.stringify([...done]));localStorage.setItem('cubo-prefs',JSON.stringify({lang,theme,base,faces,focus,cube:cubeN}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('cubo-progress',JSON.stringify([...done]));localStorage.setItem('cubo-prefs',JSON.stringify({lang,theme,base,faces,focus,cube:cubeN,cat:catOn,speed,anim:animOn}))}catch(e){}};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -615,6 +700,7 @@ const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 /* ================= three.js ================= */
 const view=$('view');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let animOn=pref.anim!==false;
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 view.prepend(renderer.domElement);
@@ -629,7 +715,11 @@ const pivot=new THREE.Group();cubeRoot.add(pivot);
 const labels=new THREE.Group();cubeRoot.add(labels);
 const DEF={x:.5,y:-.68};viewRoot.rotation.set(DEF.x,DEF.y,0);
 function rr(w,r){const s=new THREE.Shape(),h=w/2;s.moveTo(-h+r,-h);s.lineTo(h-r,-h);s.quadraticCurveTo(h,-h,h,-h+r);s.lineTo(h,h-r);s.quadraticCurveTo(h,h,h-r,h);s.lineTo(-h+r,h);s.quadraticCurveTo(-h,h,-h,h-r);s.lineTo(-h,-h+r);s.quadraticCurveTo(-h,-h,-h+r,-h);return new THREE.ShapeGeometry(s,6)}
-const stG=rr(.86,.15),boxG=new THREE.BoxGeometry(.975,.975,.975),bodyM=new THREE.MeshStandardMaterial({color:0x080809,roughness:.5,metalness:.1});
+function roundedBox(sz,r,seg){const g=new THREE.BoxGeometry(sz,sz,sz,seg,seg,seg),p=g.attributes.position,nm=g.attributes.normal,h=sz/2-r,v=new THREE.Vector3(),c=new THREE.Vector3(),d=new THREE.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);c.set(Math.max(-h,Math.min(h,v.x)),Math.max(-h,Math.min(h,v.y)),Math.max(-h,Math.min(h,v.z)));d.copy(v).sub(c);
+    if(d.lengthSq()>1e-9){d.normalize();v.copy(c).addScaledVector(d,r);p.setXYZ(i,v.x,v.y,v.z);nm.setXYZ(i,d.x,d.y,d.z)}}
+  p.needsUpdate=true;nm.needsUpdate=true;return g}
+const stG=rr(.82,.15),boxG=roundedBox(.975,.1,14),bodyM=new THREE.MeshStandardMaterial({color:0x080809,roughness:.5,metalness:.1});
 const Z=new THREE.Vector3(0,0,1);
 function labelTex(ch){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
   g.fillStyle='rgba(9,9,11,.8)';g.beginPath();g.arc(64,64,60,0,7);g.fill();g.fillStyle='#ffffff';g.font='600 68px Inter, system-ui, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,64,68);
@@ -644,26 +734,26 @@ function build(n){meshes.forEach(g=>g.parent.remove(g));meshes=[];cube=makeCube(
       const v=new THREE.Vector3(...s.n);p.position.copy(v).multiplyScalar(.489);p.quaternion.setFromUnitVectors(Z,v);g.userData.st.push([p,s]);g.add(p)}
     cubeRoot.add(g);meshes.push(g)}
   follow=-1;buildLabels(n);sync();paint();fit()}
-function sync(){const M=new THREE.Matrix4();for(const g of meshes){const c=g.userData.c,r=c.rot;g.position.set(...c.pos);
+function sync(){catCube();const M=new THREE.Matrix4();for(const g of meshes){const c=g.userData.c,r=c.rot;g.position.set(...c.pos);
   M.set(r[0][0],r[0][1],r[0][2],0,r[1][0],r[1][1],r[1][2],0,r[2][0],r[2][1],r[2][2],0,0,0,0,1);g.quaternion.setFromRotationMatrix(M)}}
-const XR={solid:[1,1,0],hot:[1,1,.22],help:[.42,.28,0],cen:[.5,.3,0],ghost:[.09,.045,0]};
+const XR={solid:[1,1,0],hot:[1,1,.2],help:[.5,.42,0],cen:[.55,.42,0],ghost:[.13,.2,0]};
 function setMat(m,op,em,col){const tr=op<1;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=op;m.depthWrite=!tr;if(m.emissive){if(em){m.emissive.set(col);m.emissiveIntensity=em}else m.emissive.set(0)}}
 function paint(){const lf=focus&&an,xr=lf||follow>=0,edc=theme==='light'?'#0284c7':'#67e8f9';
   for(let k=0;k<meshes.length;k++){const g=meshes[k],c=g.userData.c;let mode='solid';
     if(xr){const ct=lf?an.cat[k]:'s';mode=k===follow?'hot':ct==='t'?(follow>=0?'help':'hot'):isCen(c)?'cen':ct==='h'?'help':'ghost'}
     const[op,bo,em]=XR[mode];
     for(const[p,s]of g.userData.st){const col=maskFn(c.home,s.f)?fcol(s.f):GRAY;p.material.color.set(col);setMat(p.material,op,em,col)}
-    setMat(g.userData.bm,bo,0);g.userData.ed.visible=xr&&mode!=='solid';const em2=g.userData.ed.material;em2.color.set(k===follow?'#38bdf8':edc);em2.opacity=k===follow?1:mode==='hot'?.7:mode==='help'?.45:.22;em2.transparent=true}}
+    const bm=g.userData.bm;bm.color.set(mode==='solid'||mode==='hot'?'#080809':theme==='light'?'#2b3138':'#5d7380');setMat(bm,bo,0);g.userData.ed.visible=false}}
 function fit(){const w=view.clientWidth||1,h=view.clientHeight||1;renderer.setSize(w,h,false);cam.aspect=w/h;
   const k=cube?cube.n/3:1,vt=2*Math.tan(14*Math.PI/180),top=w<780?104:92,bot=96,
   d=Math.max(5.1*k/(vt*Math.max(.3,(h-top-bot)/h)),4.7*k/(vt*cam.aspect*Math.max(.3,(w-48)/w))),sh=(bot-top)/2/h*vt*d;
-  cam.position.set(0,sh,d);cam.lookAt(0,sh,0);cam.updateProjectionMatrix()}
+  cam.position.set(0,sh,d);cam.lookAt(0,sh,0);cam.updateProjectionMatrix();if(typeof catLayout==='function')catLayout()}
 const ro=new ResizeObserver(fit);ro.observe(view);
 (function loop(){if(!document.hidden&&view.offsetParent!==null)renderer.render(scene,cam);requestAnimationFrame(loop)})();
-function anim(t,ms){return new Promise(res=>{
+function anim(t,ms){catMove(t);return new Promise(res=>{
   const g0=gen,mv=mvOf(t),ang=mv[2]*qOf(t)*Math.PI/2,list=meshes.filter(g=>inLayerM(g.userData.c,mv,cube.m));
   pivot.rotation.set(0,0,0);pivot.updateMatrixWorld();list.forEach(g=>pivot.attach(g));
-  const key='xyz'[mv[0]],dur=reduced?0:ms*(qOf(t)===2?1.45:1),t0=performance.now();
+  const key='xyz'[mv[0]],dur=animOn?ms*(qOf(t)===2?1.45:1):0,t0=performance.now();
   function step(now){const k=dur?Math.min(1,(now-t0)/dur):1,e=k<.5?4*k*k*k:1-((2-2*k)**3)/2;pivot.rotation[key]=ang*e;
     if(k<1&&g0===gen){requestAnimationFrame(step);return}
     list.forEach(g=>cubeRoot.add(g));pivot.rotation.set(0,0,0);if(g0===gen)doMove(cube,t);sync();res(g0===gen)}
@@ -701,19 +791,42 @@ function setFocus(v){focus=v;$('bFocus').classList.toggle('off',v);paint();pills
 $('bFocus').onclick=()=>setFocus(!focus);
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let downAt=null;
 view.addEventListener('pointerdown',e=>{downAt={x:e.clientX,y:e.clientY}});
-view.addEventListener('pointerup',e=>{if(!downAt||e.target.closest('button,.dock'))return;const dx=e.clientX-downAt.x,dy=e.clientY-downAt.y;downAt=null;if(dx*dx+dy*dy>25)return;
+view.addEventListener('pointerup',e=>{if(!downAt||e.target.closest('button,.dock,.cat'))return;const dx=e.clientX-downAt.x,dy=e.clientY-downAt.y;downAt=null;if(dx*dx+dy*dy>25)return;
   const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);
   const hit=ray.intersectObjects(meshes,true)[0];let k=-1;if(hit){let o=hit.object;while(o&&!meshes.includes(o))o=o.parent;k=meshes.indexOf(o)}
   follow=k===follow?-1:k;paint();pills()});
+
+/* ================= mascot: an original tabby that plays along ================= */
+let catOn=pref.cat!==false,catT=0;
+function catMove(t){const el=$('cat');if(!catOn||!el)return;clearTimeout(catT);const K=['tL','tR','spin','wigA','wigB','eL','eR'];el.classList.remove(...K);void el.getBoundingClientRect();
+  const c=t[0],whole='xyz'.includes(c),left='LDBMld'.includes(c);el.classList.add(...(whole?['tL','tR','spin','eL','eR']:left?['tL','eL',t.endsWith("'")?'wigB':'wigA']:['tR','eR',t.endsWith("'")?'wigB':'wigA']));
+  catT=setTimeout(()=>el.classList.remove(...K),Math.min(260,Math.max(160,BASE/speed*.5)))}
+function catYay(){const el=$('cat');if(!catOn||!el)return;el.classList.remove('yay');void el.getBoundingClientRect();el.classList.add('yay');setTimeout(()=>el.classList.remove('yay'),1000)}
+function catDone(){const c=curCase();if(c&&!c.err&&isSolved(cube))catYay()}
+function catLayout(){const v=$('view'),d=document.querySelector('.dock'),c=$('cat');if(!v||!d||!c)return;v.classList.remove('tight','tiny');if(!catOn)return;
+  const w=v.clientWidth,dw=d.offsetWidth,cw=140;if((w-dw)/2>=cw+12)return;v.classList.add(w-dw-cw>=36?'tight':'tiny')}
+const catLook=on=>{const el=$('cat');if(el)el.classList.toggle('look',!!on)};
+function catCube(){const g=$('mini');if(!catOn||!g||!cube)return;const s=19,k=.866,T=[0,-s],Rr=[k*s,-s/2],B=[0,0],Lp=[-k*s,-s/2],BL=[-k*s,s/2],BT=[0,s],n=cube.n,ix=v=>cube.vals.indexOf(v);
+  const sub=(p,q)=>[p[0]-q[0],p[1]-q[1]];
+  const F=[{nrm:[0,1,0],O:T,a:sub(Rr,T),b:sub(Lp,T),uv:p=>[ix(p[0]),ix(p[2])]},{nrm:[0,0,1],O:Lp,a:sub(B,Lp),b:sub(BL,Lp),uv:p=>[ix(p[0]),n-1-ix(p[1])]},{nrm:[1,0,0],O:B,a:sub(Rr,B),b:sub(BT,B),uv:p=>[n-1-ix(p[2]),n-1-ix(p[1])]}];
+  const P=(f,u,v)=>[f.O[0]+f.a[0]*u/n+f.b[0]*v/n,f.O[1]+f.a[1]*u/n+f.b[1]*v/n];
+  let h=F.map(f=>`<path d="M${[P(f,0,0),P(f,n,0),P(f,n,n),P(f,0,n)].map(q=>q.map(x=>x.toFixed(1)).join(' ')).join('L')}Z" fill="#141518" stroke="#202227" stroke-width="1.6" stroke-linejoin="round"/>`).join('');
+  for(const c of cube.cs)for(const st of c.st){const w=mul(c.rot,st.n);const f=F.find(f=>veq(f.nrm,w));if(!f)continue;const[u,v]=f.uv(c.pos);
+    const pts=[P(f,u,v),P(f,u+1,v),P(f,u+1,v+1),P(f,u,v+1)],cx=pts.reduce((a,q)=>a+q[0],0)/4,cy=pts.reduce((a,q)=>a+q[1],0)/4;
+    h+=`<path d="M${pts.map(q=>[(cx+(q[0]-cx)*.8).toFixed(1),(cy+(q[1]-cy)*.8).toFixed(1)].join(' ')).join('L')}Z" fill="${maskFn(c.home,st.f)?fcol(st.f):GRAY}"/>`}
+  g.innerHTML=h}
+$('cat').addEventListener('click',()=>{const el=$('cat');el.classList.add('pet');setTimeout(()=>el.classList.remove('pet'),1100)});
+$('bAnim').onclick=()=>{animOn=!animOn;save();$('bAnim').setAttribute('aria-pressed',animOn)};
+$('bCat').onclick=()=>{catOn=!catOn;save();$('bCat').setAttribute('aria-pressed',catOn);$('cat').classList.toggle('off',!catOn);catCube();catLayout()};
 
 /* ================= view controls ================= */
 let drag=null;
 const near=()=>Math.abs(viewRoot.rotation.x-DEF.x)<.03&&Math.abs(viewRoot.rotation.y-DEF.y)<.03;
 const mark=()=>$('bCenter').classList.toggle('off',!near());
-view.addEventListener('pointerdown',e=>{if(e.target.closest('button,.dock'))return;drag={x:e.clientX,y:e.clientY};view.setPointerCapture(e.pointerId)});
+view.addEventListener('pointerdown',e=>{if(e.target.closest('button,.dock,.cat'))return;drag={x:e.clientX,y:e.clientY};view.setPointerCapture(e.pointerId)});
 view.addEventListener('pointermove',e=>{if(!drag)return;viewRoot.rotation.y+=(e.clientX-drag.x)*.01;viewRoot.rotation.x=Math.max(-1.3,Math.min(1.3,viewRoot.rotation.x+(e.clientY-drag.y)*.01));drag={x:e.clientX,y:e.clientY};mark()});
 const endDrag=()=>drag=null;view.addEventListener('pointerup',endDrag);view.addEventListener('pointercancel',endDrag);
-function recenter(){const P=2*Math.PI,x0=viewRoot.rotation.x,y0=DEF.y+((((viewRoot.rotation.y-DEF.y)%P)+P+Math.PI)%P-Math.PI),t0=performance.now(),d=reduced?0:420;viewRoot.rotation.y=y0;
+function recenter(){const P=2*Math.PI,x0=viewRoot.rotation.x,y0=DEF.y+((((viewRoot.rotation.y-DEF.y)%P)+P+Math.PI)%P-Math.PI),t0=performance.now(),d=animOn?420:0;viewRoot.rotation.y=y0;
   (function st(now){const k=d?Math.min(1,(now-t0)/d):1,e=1-(1-k)**3;viewRoot.rotation.x=x0+(DEF.x-x0)*e;viewRoot.rotation.y=y0+(DEF.y-y0)*e;if(k<1)requestAnimationFrame(st);else mark()})(t0)}
 $('bCenter').onclick=recenter;
 view.addEventListener('dblclick',e=>{if(!e.target.closest('button,.dock'))recenter()});
@@ -731,15 +844,17 @@ function badge(on,txt,err){const b=$('badge');b.textContent=txt||ui('solved');b.
 function endBadge(){const c=curCase();badge(i===seq.length&&seq.length,c&&c.goal?tr(c.goal):ui('solved'),c&&c.err)}
 async function run(t,ms){busy=true;const ok=await anim(t,ms||BASE/speed);busy=false;return ok}
 function startText(){$('mvN').textContent=ui('moves',{n:seq.length});mvSet(ui('start'),1);$('mvS').textContent=ui('startHint')}
-function setState(j){gen++;playing=false;busy=false;resetCube(cube);for(const t of setup)doMove(cube,t);for(let k=0;k<j;k++)doMove(cube,seq[k]);i=j;sync();endBadge();
+function setState(j){gen++;stepQ=Promise.resolve();playing=false;busy=false;resetCube(cube);for(const t of setup)doMove(cube,t);for(let k=0;k<j;k++)doMove(cube,seq[k]);i=j;sync();endBadge();
   if(j===0)startText();else showMove(seq[j-1],j-1);render()}
-async function play(){if(playing||busy||!seq.length)return;if(i>=seq.length)setState(0);const g0=gen;playing=true;render();
-  while(playing&&i<seq.length&&g0===gen){showMove(seq[i],i);if(!await run(seq[i]))return;i++;render();endBadge();await sleep(140/speed)}
+async function play(){if(playing||busy||!seq.length)return;await stepQ;if(playing||busy)return;if(i>=seq.length)setState(0);const g0=gen;playing=true;render();
+  while(playing&&i<seq.length&&g0===gen){showMove(seq[i],i);if(!await run(seq[i]))return;i++;render();endBadge();if(i===seq.length)catDone();await sleep(140/speed)}
   if(g0===gen){playing=false;render()}}
-async function fwd(){if(busy||playing||i>=seq.length)return;const g0=gen;showMove(seq[i],i);if(!await run(seq[i])||g0!==gen)return;i++;endBadge();render()}
-async function back(){if(busy||playing||i<=0)return;const g0=gen,t=inv(seq[i-1]);showMove(t,i-1);badge(0);if(!await run(t)||g0!==gen)return;i--;render()}
+/* step buttons go through a queue: fast repeated clicks wait for the running turn instead of being dropped */
+let stepQ=Promise.resolve();
+function fwd(){if(playing||!seq.length)return;const g0=gen;stepQ=stepQ.then(async()=>{if(g0!==gen||i>=seq.length)return;showMove(seq[i],i);if(!await run(seq[i])||g0!==gen)return;i++;endBadge();render();if(i===seq.length)catDone()});return stepQ}
+function back(){if(playing||!seq.length)return;const g0=gen;stepQ=stepQ.then(async()=>{if(g0!==gen||i<=0)return;const t=inv(seq[i-1]);showMove(t,i-1);badge(0);if(!await run(t)||g0!==gen)return;i--;render()});return stepQ}
 function render(){
-  pills();const pad=L&&L.pad,noSeq=!pad&&!curCase();$('grpPlayer').style.display=pad||noSeq?'none':'flex';
+  pills();requestAnimationFrame(()=>catLayout());const pad=L&&L.pad,noSeq=!pad&&!curCase();$('grpPlayer').style.display=pad||noSeq?'none':'flex';
   if(noSeq){$('strip').innerHTML=`<span class="empty">${ui(L&&L.sr?'srEmpty':'emptyPad')}</span>`;return}
   $('bBack').disabled=i===0;$('bFwd').disabled=i>=seq.length;
   $('playIco').innerHTML=playing?'<path d="M6.5 5h3.8v14H6.5zM13.7 5h3.8v14h-3.8z"/>':'<path d="M7.5 5v14l11.5-7z"/>';
@@ -752,13 +867,14 @@ function render(){
 $('strip').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)setState(+b.dataset.j)});
 $('bPlay').onclick=()=>playing?(playing=false,render()):play();
 $('bFwd').onclick=fwd;$('bBack').onclick=back;$('bReset').onclick=()=>setState(0);
-document.querySelectorAll('.spd button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll('.spd button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const SPEEDS=[.25,.5,.75,1,1.5,2,3];function setSpeed(v){speed=v;$('spdSel').value=String(v);pref.speed=v;save()}
+$('spdSel').addEventListener('change',e=>setSpeed(+e.target.value));
 
 /* ================= pad / practice ================= */
-function padMove(t,ms,rec=true){queue=queue.then(async()=>{$('mvN').textContent=' ';mvSet(t);$('mvS').textContent=mdesc(t);const ok=await run(t,ms);if(!ok)return;if(rec)hist.push(t);render();badge(scrambled&&isSolved(cube))});return queue}
+function padMove(t,ms,rec=true){queue=queue.then(async()=>{$('mvN').textContent=' ';mvSet(t);$('mvS').textContent=mdesc(t);const ok=await run(t,ms);if(!ok)return;if(rec)hist.push(t);render();const ok2=scrambled&&isSolved(cube);badge(ok2);if(ok2)catYay()});return queue}
 function resetFree(){gen++;queue=Promise.resolve();busy=false;hist=[];scrambled=false;resetCube(cube);sync();badge(0);$('mvN').textContent=' ';mvSet(ui('ready'),1);$('mvS').textContent=L.free?ui('scrToStart'):ui('tapMove');render()}
 function scramble(){resetFree();const out=toApp(scrambleWCA(cube.n));
-  out.forEach(t=>padMove(t,reduced?0:cube.n>3?40:70,false));queue=queue.then(()=>{scrambled=true;hist=[];$('mvN').textContent=ui('scrambled');mvSet(out.length+(lang==='en'?' moves':' mov.'),1);$('mvS').textContent=out.join(' ');render()})}
+  out.forEach(t=>padMove(t,animOn?(cube.n>3?40:70):0,false));queue=queue.then(()=>{scrambled=true;hist=[];$('mvN').textContent=ui('scrambled');mvSet(out.length+(lang==='en'?' moves':' mov.'),1);$('mvS').textContent=out.join(' ');render()})}
 function undo(){if(!hist.length||busy)return;padMove(inv(hist.pop()),undefined,false)}
 function padHTML(l){const R=S[lang].rows,n=cube.n,base6=[['R',0],['L',1],['U',2],['D',3],['F',4],['B',5]],rows=base6.concat(n%2&&n>2?[['M',6]]:[],n===3?[['r',7],['f',8]]:[],n>3?[['Rw',7],['Uw',10],['Fw',8]]:[]).map(([f,k])=>`<div class="pr"><span>${R[k]}</span>${[f,f+"'",f+'2'].map(t=>`<button class="pk" data-m="${t}">${t}</button>`).join('')}</div>`).join('')+`<div class="pr"><span>${R[9]}</span>${['x','y','z'].map(t=>`<button class="pk" data-m="${t}">${t}</button>`).join('')}</div>`;
   const tools=l.free?`<div class="tools"><button class="tb pri" data-act="scr">${ui('scramble')}</button><button class="tb" data-act="undo">${ui('undo')}</button><button class="tb" data-act="reset">${ui('reset')}</button></div>`:`<div class="tools"><button class="tb" data-act="undo">${ui('undo')}</button><button class="tb" data-act="reset">${ui('reset')}</button></div>`;
@@ -888,9 +1004,9 @@ function tDraw(){const d=$('tDisp');if(!d)return;cancelAnimationFrame(tm.raf);co
   d.textContent=txt;d.className='tdisp '+cls;$('tMsg').textContent=ui('tm_'+tm.st);$('tBtn').textContent=ui('tb_'+tm.st);
   if(['insp','hold','ready','run'].includes(tm.st))tm.raf=requestAnimationFrame(tDraw)}
 function tPress(){const now=performance.now();
-  if(tm.st==='idle'||tm.st==='done'){tm.st='insp';tm.i0=now;tm.pen=''}
+  if(tm.st==='idle'||tm.st==='done'){tm.st='insp';tm.i0=now;tm.pen='';catLook(true)}
   else if(tm.st==='insp'){tm.st='hold';tm.h0=now}
-  else if(tm.st==='run'){const el=now-tm.t0;tm.st='done';if(tm.pen==='DNF')tm.last=null;else{tm.last=el+(tm.pen==='+2'?2000:0);if(bestT[cubeN]==null||tm.last<bestT[cubeN]){bestT[cubeN]=tm.last;try{localStorage.setItem('cubo-best',JSON.stringify(bestT))}catch(e){}}}renderSR();return}
+  else if(tm.st==='run'){const el=now-tm.t0;tm.st='done';if(tm.pen==='DNF')tm.last=null;else{catLook(false);tm.last=el+(tm.pen==='+2'?2000:0);if(bestT[cubeN]==null||tm.last<bestT[cubeN]){catYay();bestT[cubeN]=tm.last;try{localStorage.setItem('cubo-best',JSON.stringify(bestT))}catch(e){}}}renderSR();return}
   tDraw()}
 function tRelease(){const now=performance.now();
   if(tm.st==='ready'||(tm.st==='hold'&&now-tm.h0>=300)){const el=(now-tm.i0)/1000;tm.pen=el>17?'DNF':el>15?'+2':'';tm.st='run';tm.t0=now}
@@ -928,7 +1044,7 @@ function applyStatic(){document.documentElement.lang=lang==='en'?'en':'pt-BR';
   $('baseHint').textContent=ui('baseHint');
   document.documentElement.dataset.ui=theme;
   $('themeIco').setAttribute('d',theme==='dark'?'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z':'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z');
-  $('bFaces').classList.toggle('off',faces);$('bFaces2').setAttribute('aria-pressed',faces);$('bFocus').classList.toggle('off',focus);cubeUI();if(cube)paint()}
+  $('bCat').setAttribute('aria-pressed',catOn);$('bAnim').setAttribute('aria-pressed',animOn);$('cat').classList.toggle('off',!catOn);$('bFaces').classList.toggle('off',faces);$('bFaces2').setAttribute('aria-pressed',faces);$('bFocus').classList.toggle('off',focus);cubeUI();if(cube)paint()}
 function refresh(){applyStatic();if(viewMode==='algs')renderAlgs();else if(viewMode==='speed'){renderSR();render();if(!seq.length){mvSet(ui('scrambledT'),1);$('mvS').textContent=ui('copyHint')}}
   else if(L){const keep=L.cases?ci:null,keepI=i;if(L.cases){pendingCase=keep;openLesson(L);if(keepI)setState(keepI)}else{paint();openLessonText(L)}}renderNav()}
 function openLessonText(l){$('kick').textContent=tr(l.kick)+(l.id==='notacao'||l.free?' · '+l.n+'×'+l.n:'');$('ttl').textContent=tr(l.title);$('goal').textContent=tr(l.goal);$('notes').innerHTML=(l.notes||[]).map(t=>`<li><span>${tr(t)}</span></li>`).join('');$('extra').innerHTML=l.pad?padHTML(l):'';render()}
@@ -942,11 +1058,13 @@ document.addEventListener('keyup',e=>{if(viewMode==='speed'&&e.key===' '){e.prev
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey||viewMode==='algs')return;
   if(e.key==='Escape'){$('pop').classList.remove('on');return}
   if(viewMode==='speed'){if(tm.st==='run'){e.preventDefault();tPress();return}if(e.key===' '){e.preventDefault();if(!e.repeat)tPress();return}if(e.key==='ArrowRight')fwd();else if(e.key==='ArrowLeft')back();return}
+  if(e.key==='-'||e.key==='+'||e.key==='='){const j=SPEEDS.indexOf(speed);setSpeed(SPEEDS[Math.max(0,Math.min(SPEEDS.length-1,j+(e.key==='-'?-1:1)))]);return}
   if(L&&L.pad){const k=e.key.toUpperCase();if(k.length===1&&'RLUDFB'.includes(k)){e.preventDefault();padMove(k+(e.shiftKey?"'":''))}return}
   if(e.key===' '&&!e.target.closest('button')){e.preventDefault();playing?(playing=false,render()):play()}
   else if(e.key==='ArrowRight')fwd();else if(e.key==='ArrowLeft')back()});
 
 
+if(SPEEDS.includes(pref.speed))speed=pref.speed;$('spdSel').value=String(speed);
 applyStatic();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cube)buildLabels(cube.n)});
 route();
