@@ -62,6 +62,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   <nav class="tabs" aria-label="Seções"><button data-v="learn" data-i="tabLearn"></button><button data-v="algs" data-i="tabAlgs"></button><button data-v="train" data-i="tabTrain"></button><button data-v="speed" data-i="tabSpeed"></button></nav>
   <div class="cubesel" id="cubeSel" role="group"><button data-n="2">2×2</button><button data-n="3">3×3</button><button data-n="4">4×4</button><button data-n="5">5×5</button></div><select class="cubeselm" id="cubeSelM"><option value="2">2×2</option><option value="3">3×3</option><option value="4">4×4</option><option value="5">5×5</option></select>
   <div class="tright">
+    <button class="whereb" id="bWhere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i="where"></span></button>
     <button class="lang" id="bLang">EN</button>
     <button class="icb" id="bTheme" data-ia="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="themeIco" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="icb" id="bSet" data-ia="settings" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
@@ -304,6 +305,51 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .nx{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:22px}
 .nx .tb.on{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
 @media(max-width:780px){.side{border-left:0;padding:26px 16px 44px}.side h2{font-size:26px}}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 16px}
+.steps button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font:600 12.5px var(--mono);color:var(--dim);padding:0}
+.steps button.dn{border-color:color-mix(in srgb,var(--ok) 60%,transparent);color:var(--ok)}
+.steps button.cur{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps .wl{width:auto;border-radius:99px;padding:0 12px;margin-left:auto;font:500 12.5px Inter,system-ui,sans-serif;color:var(--mut)}
+.fold{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 14px}
+.fold summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:14px;font-weight:500}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";color:var(--dim);font-size:20px;font-weight:400}
+.fold[open] summary::after{content:"−"}
+.fold .ex{border:0;padding:0 0 14px;background:none;margin:0}
+.fold .notes{margin:2px 0 16px}
+.whereb{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--acc);color:#0a0a0b;font-size:14px;font-weight:600}
+.whereb svg{width:17px;height:17px}
+@media(max-width:560px){.whereb span{display:none}.whereb{padding:0 11px}}
+.wiz{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6)}
+.wiz[hidden]{display:none}
+.wbox{position:relative;width:min(440px,100%);max-height:calc(100% - 16px);overflow-y:auto;padding:24px;border-radius:18px;border:1px solid var(--line);background:var(--bg);box-shadow:var(--shadow)}
+.wx{position:absolute;right:12px;top:10px;width:40px;height:40px;border:0;background:none;font-size:24px;color:var(--dim)}
+.wprog{display:flex;gap:4px;margin:0 40px 16px 0}.wprog i{flex:1;height:4px;border-radius:2px;background:var(--s3)}.wprog i.on{background:var(--acc)}
+.wq{font-size:21px;line-height:1.25;letter-spacing:-.01em;font-weight:650;margin:4px 0 8px}
+.wsub{font-size:14.5px;color:var(--mut);margin:0 0 8px}
+.wimg svg{display:block;width:150px;height:160px;margin:6px auto 16px}
+.here{display:flex;gap:14px;align-items:center;margin:-10px 0 24px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--s1)}
+.here[hidden]{display:none}
+.here svg{flex:none;width:62px;height:68px}
+.here small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.here p{margin:0 0 3px;font-size:13px;line-height:1.4;color:var(--mut)}
+.here p b{color:var(--ink);font-weight:600}
+.here p.also{margin-top:6px;color:var(--acc-ink,var(--ink));font-size:12.5px}
+.case em{display:inline-block;align-self:flex-start;margin-top:auto;font-style:normal;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.case>div{display:flex;flex-direction:column;flex:1}
+.pgrp{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:6px 0 8px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pchips button{display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:13px;font-weight:550;color:var(--ink)}
+.pchips button:hover{background:var(--s1)}
+.pchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pchips i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.6}
+.pinfo{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--s1);margin-bottom:20px}
+.pinfo b{display:block;font-size:15px;margin-bottom:2px}
+.pinfo small{display:block;font-size:12px;color:var(--dim);margin-bottom:8px}
+.pinfo p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.wbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wbtns .tb{min-height:48px;font-size:15px}
+.wback{display:block;margin:14px auto 0;border:0;background:none;color:var(--dim);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.wgo{width:100%;min-height:50px;font-size:15px;margin-top:6px}
 .card{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--bg)}
 .card .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .card .ch h3{margin:0}.card .ch div{display:flex;gap:6px}
@@ -335,14 +381,15 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 </style>
 <aside class="side" id="side"><div id="lessonSide">
+  <div class="steps" id="stepper"></div>
   <p class="kick" id="kick"></p>
   <h2 id="ttl"></h2>
-  <p class="goal" id="goal"></p>
+  <p class="goal" id="goal"></p><div class="here" id="here" hidden></div>
   <div id="algsWrap"><h3 data-i="algorithm"></h3><div class="algs" id="algs"></div></div>
-  <div id="exWrap"><h3 data-i="explainH"></h3><div class="ex"><div id="exSvg"></div><div><p id="exSum"></p><ul id="exList"></ul></div></div></div>
   <div id="extra"></div>
   <div id="casesWrap"><h3 data-i="cases"></h3><div class="cases" id="cases"></div></div>
-  <div id="notesWrap"><h3 data-i="attention"></h3><ul class="notes" id="notes"></ul></div>
+  <details class="fold" id="notesWrap"><summary data-i="tipsH"></summary><ul class="notes" id="notes"></ul></details>
+  <details class="fold" id="exWrap"><summary data-i="explainH"></summary><div class="ex"><div id="exSvg"></div><div><p id="exSum"></p><ul id="exList"></ul></div></div></details>
   <div class="nx"><button class="tb" id="bDone"></button><button class="tb pri" id="bNext" data-i="next"></button></div>
 </div><div id="srSide"></div></aside>
 </div>
@@ -380,6 +427,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .study .ac:not(.rv) code::after{content:attr(data-h);margin-left:auto;padding-left:10px;background:var(--s1);color:var(--mut);font-family:Inter,system-ui,sans-serif;font-size:12.5px;font-weight:500;word-spacing:normal}
 .study .ac:not(.rv) code{background-color:var(--s1)}
 </style>
+<div class="wiz" id="wiz" hidden><div class="wbox" role="dialog" aria-modal="true"><button class="wx" id="wizX" aria-label="Fechar">×</button><div id="wizBody"></div></div></div>
 <main id="algv" aria-label="Algoritmos"><div class="av" id="av"></div></main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -581,9 +629,9 @@ const fcol=f=>PAL[FC[f]],GRAY='#3d4048';
 /* ================= i18n ================= */
 const CN={pt:{w:'branco',y:'amarelo',g:'verde',b:'azul',r:'vermelho',o:'laranja'},en:{w:'white',y:'yellow',g:'green',b:'blue',r:'red',o:'orange'}};
 const S={pt:{tabLearn:'Aprender',tabAlgs:'Algoritmos',tabTrain:'Treino',settings:'Preferências',lang:'Idioma',theme:'Tema',dark:'Escuro',light:'Claro',baseColor:'Cor da base',baseHint:'Base: {B} · Topo: {T}. A etapa 1 começa por esta cor.',facesLbl:'Letras das faces',legend:'Não importa agora',cases:'Casos',attention:'Atenção',algorithm:'Algoritmo',markDone:'Marcar como concluída',doneLbl:'Concluída',next:'Próxima lição',start:'Início',startHint:'Aperte play ou avance um movimento',moves:'{n} movimentos',moveOf:'Movimento {i} de {n}',solved:'Resolvido',ready:'Pronto',tapMove:'Toque num movimento para ver o giro',scrToStart:'Embaralhe para começar',scrambled:'Embaralhado',yourMoves:'Seus últimos movimentos',emptyPad:'Toque num movimento ao lado ou use o teclado.',undo:'Desfazer',reset:'Resetar',scramble:'Embaralhar',movesH:'Movimentos',progress:'{d} de {n} lições',progressT:'Seu progresso',aReset:'Voltar ao início',aBack:'Movimento anterior',aPlay:'Play',aPause:'Pausar',aFwd:'Próximo movimento',aCenter:'Centralizar o cubo',
- algsTitle:'Todos os algoritmos',algsLead:'O método iniciante resolve o 3x3 com 7 algoritmos. O intermediário troca as etapas 4 a 7 por 16 algoritmos que resolvem o último andar em 4 olhadas. Ative o modo estudo para testar sua memória.',study:'Modo estudo',reveal:'Toque para revelar',seeCube:'Ver no cubo',stA:'algoritmos no iniciante',stB:'no intermediário',stC:'no 2x2',rows:['Direita','Esquerda','Topo','Base','Frente','Trás','Meio','Direita dupla','Frente dupla','Cubo inteiro','Topo duplo'],tabSpeed:'Speedrun',catLbl:'Mascote',animLbl:'Animar movimentos',speedLbl:'Velocidade',scrOfficial:'Embaralhamento oficial',copy:'Copiar',copied:'Copiado',newScr:'Novo',scrHint:'Embaralhe com o branco em cima e o verde na frente, como nos campeonatos. Para resolver como no app, vire o cubo com o branco para baixo.',timer:'Cronômetro',best:'Melhor',solution:'Solução',showSol:'Ver solução',solving:'Calculando… Na primeira vez o solucionador leva alguns segundos.',shortT:'Solução curta',shortSub2:'Ótima: a menor possível',shortSub3:'Algoritmo de Kociemba',methodT:'Pelo método',methodSub:'Etapa por etapa, como nas lições',undoT:'Desfazer o embaralhamento',undoSub:'Solucionador por método chega com as lições de redução',stagesH:'Etapas',scrambledT:'Embaralhado',copyHint:'Copie o embaralhamento para o seu cubo',srEmpty:'Toque em “Ver solução” para assistir ao replay aqui.',soonT:'Lições de 4x4 e 5x5 em breve',soonD:'O método de redução (centros, pares de arestas e paridades) vem na próxima versão. Por enquanto, use o Treino e o Speedrun.',algsLead2:'O 2x2 usa os mesmos 3 algoritmos de cantos do 3x3: primeira camada, cantos no lugar e girar os cantos.',kocErr:'Não deu para carregar o solucionador curto agora. A solução pelo método continua disponível.',tm_idle:'Toque no botão ou aperte Espaço para começar os 15 s de inspeção.',tm_insp:'Inspecione o cubo. Segure Espaço (ou o botão) até ficar verde.',tm_hold:'Segure…',tm_ready:'Solte para começar!',tm_run:'Aperte qualquer tecla ou toque para parar.',tm_done:'Tempo registrado. Gere um novo embaralhamento ou veja a solução.',tb_idle:'Iniciar inspeção',tb_insp:'Segure para começar',tb_hold:'Segure…',tb_ready:'Solte!',tb_run:'Parar',tb_done:'Nova inspeção',focus:'Foco: ver o que o algoritmo mexe',legT:'Alvo',legH:'Sai e volta',legS:'Não mexe',outN:'<b>{n}</b> fora do lugar, vão voltar',outN1:'<b>1</b> fora do lugar, vai voltar',allIn:'<b>0</b> peças fora do lugar',following:'Seguindo {p} · agora: {w}',explainH:'O que o algoritmo faz',exFree:'Outras <b>{x}</b> peças em cinza também se mexem: como ainda não importam, o algoritmo usa essas peças para trabalhar sem bagunçar o resto.',exSum:'Muda <b>{t}</b> peças. <b>{h}</b> saem do lugar e voltam. <b>{s}</b> nem se mexem.',exHint:'Ative o Foco para ver isso no cubo. Toque numa peça para segui-la.',twist:'gira no lugar',flip:'inverte no lugar',more:'+{n} peças',corner:'canto',edgeN:'aresta',center:'centro'},
+ algsTitle:'Todos os algoritmos',algsLead:'O método iniciante resolve o 3x3 com 7 algoritmos. O intermediário troca as etapas 4 a 7 por 16 algoritmos que resolvem o último andar em 4 olhadas. Ative o modo estudo para testar sua memória.',study:'Modo estudo',reveal:'Toque para revelar',seeCube:'Ver no cubo',stA:'algoritmos no iniciante',stB:'no intermediário',stC:'no 2x2',rows:['Direita','Esquerda','Topo','Base','Frente','Trás','Meio','Direita dupla','Frente dupla','Cubo inteiro','Topo duplo'],tabSpeed:'Speedrun',catLbl:'Mascote',animLbl:'Animar movimentos',where:'Onde estou?',hereH:'Você está nesta etapa se',hasL:'Já tem:',missL:'Falta:',partsG:'Peças',layersG:'Andares e posições',partsTap:'Toque num tipo de peça para ver onde ele fica no cubo.',tipsH:'Dicas e erros comuns',wizStep:'Pergunta {i} de {n}',wizYes:'Sim, está pronto',wizNo:'Ainda não',wizBack:'Voltar uma pergunta',wizFound:'Você está aqui',wizGo:'Ir para esta etapa',wizAgain:'Responder de novo',wizBig:'As lições de 4x4 e 5x5 ainda estão chegando. Por enquanto, comece pela Notação ou pratique no Treino.',wizDoneT:'Cubo resolvido?',wizDone:'Se todas as faces estão de uma cor só, parabéns! Experimente o Speedrun para cronometrar.',speedLbl:'Velocidade',scrOfficial:'Embaralhamento oficial',copy:'Copiar',copied:'Copiado',newScr:'Novo',scrHint:'Embaralhe com o branco em cima e o verde na frente, como nos campeonatos. Para resolver como no app, vire o cubo com o branco para baixo.',timer:'Cronômetro',best:'Melhor',solution:'Solução',showSol:'Ver solução',solving:'Calculando… Na primeira vez o solucionador leva alguns segundos.',shortT:'Solução curta',shortSub2:'Ótima: a menor possível',shortSub3:'Algoritmo de Kociemba',methodT:'Pelo método',methodSub:'Etapa por etapa, como nas lições',undoT:'Desfazer o embaralhamento',undoSub:'Solucionador por método chega com as lições de redução',stagesH:'Etapas',scrambledT:'Embaralhado',copyHint:'Copie o embaralhamento para o seu cubo',srEmpty:'Toque em “Ver solução” para assistir ao replay aqui.',soonT:'Lições de 4x4 e 5x5 em breve',soonD:'O método de redução (centros, pares de arestas e paridades) vem na próxima versão. Por enquanto, use o Treino e o Speedrun.',algsLead2:'O 2x2 usa os mesmos 3 algoritmos de cantos do 3x3: primeira camada, cantos no lugar e girar os cantos.',kocErr:'Não deu para carregar o solucionador curto agora. A solução pelo método continua disponível.',tm_idle:'Toque no botão ou aperte Espaço para começar os 15 s de inspeção.',tm_insp:'Inspecione o cubo. Segure Espaço (ou o botão) até ficar verde.',tm_hold:'Segure…',tm_ready:'Solte para começar!',tm_run:'Aperte qualquer tecla ou toque para parar.',tm_done:'Tempo registrado. Gere um novo embaralhamento ou veja a solução.',tb_idle:'Iniciar inspeção',tb_insp:'Segure para começar',tb_hold:'Segure…',tb_ready:'Solte!',tb_run:'Parar',tb_done:'Nova inspeção',focus:'Foco: ver o que o algoritmo mexe',legT:'Alvo',legH:'Sai e volta',legS:'Não mexe',outN:'<b>{n}</b> fora do lugar, vão voltar',outN1:'<b>1</b> fora do lugar, vai voltar',allIn:'<b>0</b> peças fora do lugar',following:'Seguindo {p} · agora: {w}',explainH:'O que o algoritmo faz',exFree:'Outras <b>{x}</b> peças em cinza também se mexem: como ainda não importam, o algoritmo usa essas peças para trabalhar sem bagunçar o resto.',exSum:'Muda <b>{t}</b> peças. <b>{h}</b> saem do lugar e voltam. <b>{s}</b> nem se mexem.',exHint:'Ative o Foco para ver isso no cubo. Toque numa peça para segui-la.',twist:'gira no lugar',flip:'inverte no lugar',more:'+{n} peças',corner:'canto',edgeN:'aresta',center:'centro'},
  en:{tabLearn:'Learn',tabAlgs:'Algorithms',tabTrain:'Practice',settings:'Preferences',lang:'Language',theme:'Theme',dark:'Dark',light:'Light',baseColor:'Base color',baseHint:'Base: {B} · Top: {T}. Step 1 starts with this color.',facesLbl:'Face letters',legend:'Not relevant now',cases:'Cases',attention:'Watch out',algorithm:'Algorithm',markDone:'Mark as done',doneLbl:'Done',next:'Next lesson',start:'Start',startHint:'Press play or step forward',moves:'{n} moves',moveOf:'Move {i} of {n}',solved:'Solved',ready:'Ready',tapMove:'Tap a move to see the turn',scrToStart:'Scramble to start',scrambled:'Scrambled',yourMoves:'Your last moves',emptyPad:'Tap a move or use the keyboard.',undo:'Undo',reset:'Reset',scramble:'Scramble',movesH:'Moves',progress:'{d} of {n} lessons',progressT:'Your progress',aReset:'Back to start',aBack:'Previous move',aPlay:'Play',aPause:'Pause',aFwd:'Next move',aCenter:'Center the cube',
- algsTitle:'All algorithms',algsLead:'The beginner method solves the 3x3 with 7 algorithms. The intermediate path replaces steps 4 to 7 with 16 algorithms that solve the last layer in 4 looks. Turn on study mode to test your memory.',study:'Study mode',reveal:'Tap to reveal',seeCube:'Show on cube',stA:'beginner algorithms',stB:'intermediate',stC:'for the 2x2',rows:['Right','Left','Up','Down','Front','Back','Middle','Wide right','Wide front','Whole cube','Wide up'],tabSpeed:'Speedrun',catLbl:'Mascot',animLbl:'Animate moves',speedLbl:'Speed',scrOfficial:'Official scramble',copy:'Copy',copied:'Copied',newScr:'New',scrHint:'Scramble with white on top and green in front, as in competitions. To solve like in the app, turn the cube so white is on the bottom.',timer:'Timer',best:'Best',solution:'Solution',showSol:'Show solution',solving:'Solving… The first time, the solver takes a few seconds.',shortT:'Short solution',shortSub2:'Optimal: the shortest possible',shortSub3:'Kociemba algorithm',methodT:'By the method',methodSub:'Step by step, like the lessons',undoT:'Undo the scramble',undoSub:'A method solver comes with the reduction lessons',stagesH:'Stages',scrambledT:'Scrambled',copyHint:'Copy the scramble onto your cube',srEmpty:'Tap “Show solution” to watch the replay here.',soonT:'4x4 and 5x5 lessons coming soon',soonD:'The reduction method (centers, edge pairing and parity) comes in the next version. For now, use Practice and Speedrun.',algsLead2:'The 2x2 uses the same 3 corner algorithms as the 3x3: first layer, place corners and twist corners.',kocErr:'Couldn’t load the short solver right now. The method solution is still available.',tm_idle:'Tap the button or press Space to start the 15 s inspection.',tm_insp:'Inspect the cube. Hold Space (or the button) until it turns green.',tm_hold:'Hold…',tm_ready:'Release to start!',tm_run:'Press any key or tap to stop.',tm_done:'Time saved. Get a new scramble or see the solution.',tb_idle:'Start inspection',tb_insp:'Hold to start',tb_hold:'Hold…',tb_ready:'Release!',tb_run:'Stop',tb_done:'New inspection',focus:'Focus: see what the algorithm moves',legT:'Target',legH:'Leaves and returns',legS:'Untouched',outN:'<b>{n}</b> out of place, coming back',outN1:'<b>1</b> out of place, coming back',allIn:'<b>0</b> pieces out of place',following:'Following {p} · now: {w}',explainH:'What the algorithm does',exFree:'Another <b>{x}</b> gray pieces move too: since they don’t matter yet, the algorithm uses them as working space without breaking the rest.',exSum:'Changes <b>{t}</b> pieces. <b>{h}</b> leave and come back. <b>{s}</b> never move.',exHint:'Turn on Focus to see it on the cube. Tap a piece to follow it.',twist:'twists in place',flip:'flips in place',more:'+{n} pieces',corner:'corner',edgeN:'edge',center:'center'}};
+ algsTitle:'All algorithms',algsLead:'The beginner method solves the 3x3 with 7 algorithms. The intermediate path replaces steps 4 to 7 with 16 algorithms that solve the last layer in 4 looks. Turn on study mode to test your memory.',study:'Study mode',reveal:'Tap to reveal',seeCube:'Show on cube',stA:'beginner algorithms',stB:'intermediate',stC:'for the 2x2',rows:['Right','Left','Up','Down','Front','Back','Middle','Wide right','Wide front','Whole cube','Wide up'],tabSpeed:'Speedrun',catLbl:'Mascot',animLbl:'Animate moves',where:'Where am I?',hereH:'You are on this step if',hasL:'Has:',missL:'Missing:',partsG:'Pieces',layersG:'Layers and positions',partsTap:'Tap a piece type to see where it sits on the cube.',tipsH:'Tips and common mistakes',wizStep:'Question {i} of {n}',wizYes:'Yes, it’s done',wizNo:'Not yet',wizBack:'Back one question',wizFound:'You are here',wizGo:'Go to this step',wizAgain:'Answer again',wizBig:'4x4 and 5x5 lessons are still on the way. For now, start with Notation or practice freely.',wizDoneT:'Cube solved?',wizDone:'If every face is a single color, congrats! Try Speedrun to time yourself.',speedLbl:'Speed',scrOfficial:'Official scramble',copy:'Copy',copied:'Copied',newScr:'New',scrHint:'Scramble with white on top and green in front, as in competitions. To solve like in the app, turn the cube so white is on the bottom.',timer:'Timer',best:'Best',solution:'Solution',showSol:'Show solution',solving:'Solving… The first time, the solver takes a few seconds.',shortT:'Short solution',shortSub2:'Optimal: the shortest possible',shortSub3:'Kociemba algorithm',methodT:'By the method',methodSub:'Step by step, like the lessons',undoT:'Undo the scramble',undoSub:'A method solver comes with the reduction lessons',stagesH:'Stages',scrambledT:'Scrambled',copyHint:'Copy the scramble onto your cube',srEmpty:'Tap “Show solution” to watch the replay here.',soonT:'4x4 and 5x5 lessons coming soon',soonD:'The reduction method (centers, edge pairing and parity) comes in the next version. For now, use Practice and Speedrun.',algsLead2:'The 2x2 uses the same 3 corner algorithms as the 3x3: first layer, place corners and twist corners.',kocErr:'Couldn’t load the short solver right now. The method solution is still available.',tm_idle:'Tap the button or press Space to start the 15 s inspection.',tm_insp:'Inspect the cube. Hold Space (or the button) until it turns green.',tm_hold:'Hold…',tm_ready:'Release to start!',tm_run:'Press any key or tap to stop.',tm_done:'Time saved. Get a new scramble or see the solution.',tb_idle:'Start inspection',tb_insp:'Hold to start',tb_hold:'Hold…',tb_ready:'Release!',tb_run:'Stop',tb_done:'New inspection',focus:'Focus: see what the algorithm moves',legT:'Target',legH:'Leaves and returns',legS:'Untouched',outN:'<b>{n}</b> out of place, coming back',outN1:'<b>1</b> out of place, coming back',allIn:'<b>0</b> pieces out of place',following:'Following {p} · now: {w}',explainH:'What the algorithm does',exFree:'Another <b>{x}</b> gray pieces move too: since they don’t matter yet, the algorithm uses them as working space without breaking the rest.',exSum:'Changes <b>{t}</b> pieces. <b>{h}</b> leave and come back. <b>{s}</b> never move.',exHint:'Turn on Focus to see it on the cube. Tap a piece to follow it.',twist:'twists in place',flip:'flips in place',more:'+{n} pieces',corner:'corner',edgeN:'edge',center:'center'}};
 const MD={pt:{R:['Direita sobe pela frente','Direita desce pela frente','Direita'],L:['Esquerda desce pela frente','Esquerda sobe pela frente','Esquerda'],U:['Topo vai para a esquerda','Topo vai para a direita','Topo'],D:['Base vai para a direita','Base vai para a esquerda','Base'],F:['Frente gira no sentido horário','Frente gira no anti-horário','Frente'],B:['Trás gira no horário (visto de trás)','Trás gira no anti-horário (visto de trás)','Trás'],M:['Meio desce pela frente (como L)','Meio sobe pela frente','Meio'],r:['Direita e meio sobem pela frente','Direita e meio descem pela frente','Direita dupla'],f:['Frente e meio giram no horário','Frente e meio giram no anti-horário','Frente dupla'],x:['Cubo inteiro rola para trás (como R)','Cubo inteiro rola para a frente','Cubo inteiro'],y:['Cubo inteiro: frente vai para a esquerda','Cubo inteiro: frente vai para a direita','Cubo inteiro'],z:['Cubo inteiro gira no horário (como F)','Cubo inteiro gira no anti-horário','Cubo inteiro']},
  en:{R:['Right side goes up the front','Right side goes down the front','Right side'],L:['Left side goes down the front','Left side goes up the front','Left side'],U:['Top turns to the left','Top turns to the right','Top'],D:['Bottom turns to the right','Bottom turns to the left','Bottom'],F:['Front turns clockwise','Front turns counterclockwise','Front'],B:['Back turns clockwise (seen from behind)','Back turns counterclockwise (seen from behind)','Back'],M:['Middle goes down the front (like L)','Middle goes up the front','Middle'],r:['Right and middle go up the front','Right and middle go down the front','Wide right'],f:['Front and middle turn clockwise','Front and middle turn counterclockwise','Wide front'],x:['Whole cube rolls back (like R)','Whole cube rolls forward','Whole cube'],y:['Whole cube: front goes to the left','Whole cube: front goes to the right','Whole cube'],z:['Whole cube turns clockwise (like F)','Whole cube turns counterclockwise','Whole cube']}};
 let lang='pt';
@@ -603,24 +651,29 @@ const corners=[
  {name:['No lugar, {B} para a direita','In place, {B} facing right'],d:['Girado embaixo · 2×','Twisted below · 2×'],segs:[{a:C2,n:2,l:RL[0]}]},
  {name:['No lugar, {B} para a frente','In place, {B} facing front'],d:['Girado embaixo · 4×','Twisted below · 4×'],segs:[{a:C2,n:4,l:RL[0]}]}];
 const perm=[
- {name:['1 canto certo','1 corner correct'],d:['Algoritmo 1×','Algorithm 1×'],segs:[{a:N6,l:['roda os outros 3','cycles the other 3']}]},
- {name:['1 canto certo, rodízio inverso','1 corner correct, other direction'],d:['Algoritmo 2×','Algorithm 2×'],segs:[{a:N6,n:2,l:['roda os outros 3','cycles the other 3']}]},
- {name:['Nenhum canto certo','No corner correct'],d:['Algoritmo, girar, algoritmo','Algorithm, rotate, algorithm'],segs:[{a:N6,l:['de qualquer lado','from any side']},{a:'y',l:['canto certo na frente-direita','correct corner to front-right']},{a:N6,l:['roda os outros 3','cycles the other 3']}]}];
-const perm2=[perm[0],perm[1],{name:['Nenhuma posição com 1 certo','No position with 1 correct'],d:['Algoritmo, girar, 2×','Algorithm, rotate, 2×'],segs:[{a:N6,l:['de qualquer lado','from any side']},{a:'y2',l:['canto certo na frente-direita','correct corner to front-right']},{a:N6,n:2,l:['roda os outros 3','cycles the other 3']}]}];
+ {name:['1 canto certo','1 corner correct'],see:['Só 1 canto está no lugar: suas cores combinam com os lados, mesmo girado.','Only 1 corner is in place: its colors match the sides, even if twisted.'],d:['Algoritmo 1×','Algorithm 1×'],segs:[{a:N6,l:['roda os outros 3','cycles the other 3']}]},
+ {name:['1 canto certo, rodízio inverso','1 corner correct, other direction'],see:['Também 1 canto certo, mas 1× não resolve: faça 2×.','Also 1 correct corner, but 1× doesn’t fix it: do it twice.'],d:['Algoritmo 2×','Algorithm 2×'],segs:[{a:N6,n:2,l:['roda os outros 3','cycles the other 3']}]},
+ {name:['Nenhum canto certo','No corner correct'],see:['Nenhum canto tem as cores dos lados em volta.','No corner has the colors of the sides around it.'],d:['Algoritmo, girar, algoritmo','Algorithm, rotate, algorithm'],segs:[{a:N6,l:['de qualquer lado','from any side']},{a:'y',l:['canto certo na frente-direita','correct corner to front-right']},{a:N6,l:['roda os outros 3','cycles the other 3']}]}];
+const YT={name:['Topo todo {T}, cantos trocados','Whole top {T}, corners swapped'],see:['O topo já está todo {T}, mas 3 cantos não batem com os lados.','The top is already all {T}, but 3 corners don’t match the sides.'],d:['Algoritmo 1×, depois etapa seguinte','Algorithm 1×, then the next step'],goal:['Cantos no lugar. Agora gire os cantos (próxima etapa).','Corners in place. Now twist them (next step).'],setup:"y x R' U R' D2 R U' R' D2 R2 x' y'",segs:[{a:N6,l:['cantos no lugar; o {T} sai do topo (normal)','corners in place; {T} leaves the top (normal)']}]};
+perm.push(YT);
+const perm2=[perm[0],perm[1],{name:['Nenhuma posição com 1 certo','No position with 1 correct'],see:['Girando o topo, nunca fica só 1 canto certo.','Turning the top, you never get exactly 1 correct corner.'],d:['Algoritmo, girar, 2×','Algorithm, rotate, 2×'],segs:[{a:N6,l:['de qualquer lado','from any side']},{a:'y2',l:['canto certo na frente-direita','correct corner to front-right']},{a:N6,n:2,l:['roda os outros 3','cycles the other 3']}]}];
 const UP=['até o {T} subir','until {T} faces up'],NX=['próximo canto','next corner'],AL=['alinhar','align'];
 const twistBase=[
- {name:['Dois vizinhos','Two adjacent'],d:['2× e 4×','2× and 4×'],segs:[{a:O7,n:2,l:UP},{a:'U',l:NX},{a:O7,n:4,l:UP},{a:"U'",l:AL}]},
- {name:['Dois na diagonal','Two diagonal'],d:['2× e 4×','2× and 4×'],segs:[{a:O7,n:2,l:UP},{a:'U2',l:NX},{a:O7,n:4,l:UP},{a:'U2',l:AL}]},
- {name:['Três cantos','Three corners'],d:['2× em cada','2× each'],segs:[{a:O7,n:2,l:UP},{a:'U',l:NX},{a:O7,n:2,l:UP},{a:'U',l:NX},{a:O7,n:2,l:UP},{a:'U2',l:AL}]},
- {name:['Três cantos, outro sentido','Three corners, other way'],d:['4× em cada','4× each'],segs:[{a:O7,n:4,l:UP},{a:'U',l:NX},{a:O7,n:4,l:UP},{a:'U',l:NX},{a:O7,n:4,l:UP},{a:'U2',l:AL}]},
- {name:['Quatro cantos','Four corners'],d:['2×, 2×, 4×, 4×','2×, 2×, 4×, 4×'],segs:[{a:O7,n:2,l:UP},{a:'U',l:NX},{a:O7,n:2,l:UP},{a:'U',l:NX},{a:O7,n:4,l:UP},{a:'U',l:NX},{a:O7,n:4,l:UP},{a:'U',l:AL}]}];
-const errCase=(g,d)=>({name:['Erro comum: girar o cubo','Common mistake: rotating the cube'],d,err:1,goal:g,setup:invSeq(tok(`${O7} ${O7} U ${O7} ${O7} ${O7} ${O7} U'`)).join(' '),segs:[{a:O7,n:2,l:['1º canto, certo','1st corner, correct']},{a:"y'",l:['erro: girou o cubo inteiro','mistake: rotated the whole cube'],bad:1},{a:O7,n:4,l:['2º canto','2nd corner']}]});
+ {name:['Dois vizinhos','Two adjacent'],see:['2 cantos lado a lado com {T} virado para o lado.','2 side-by-side corners with {T} facing sideways.'],d:['2× e 4×','2× and 4×'],segs:[{a:O7,n:2,l:UP},{a:'U',l:NX},{a:O7,n:4,l:UP},{a:"U'",l:AL}]},
+ {name:['Dois na diagonal','Two diagonal'],see:['2 cantos opostos na diagonal com {T} para o lado.','2 diagonally opposite corners with {T} sideways.'],d:['2× e 4×','2× and 4×'],segs:[{a:O7,n:2,l:UP},{a:'U2',l:NX},{a:O7,n:4,l:UP},{a:'U2',l:AL}]},
+ {name:['Três cantos','Three corners'],see:['3 cantos com {T} de lado; na frente-direita, o {T} olha para a direita.','3 corners with {T} sideways; at front-right, {T} faces right.'],d:['2× em cada','2× each'],segs:[{a:O7,n:2,l:UP},{a:'U',l:NX},{a:O7,n:2,l:UP},{a:'U',l:NX},{a:O7,n:2,l:UP},{a:'U2',l:AL}]},
+ {name:['Três cantos, outro sentido','Three corners, other way'],see:['3 cantos com {T} de lado; na frente-direita, o {T} olha para você.','3 corners with {T} sideways; at front-right, {T} faces you.'],d:['4× em cada','4× each'],segs:[{a:O7,n:4,l:UP},{a:'U',l:NX},{a:O7,n:4,l:UP},{a:'U',l:NX},{a:O7,n:4,l:UP},{a:'U2',l:AL}]},
+ {name:['Quatro cantos','Four corners'],see:['Os 4 cantos com {T} virado para o lado.','All 4 corners with {T} facing sideways.'],d:['2×, 2×, 4×, 4×','2×, 2×, 4×, 4×'],segs:[{a:O7,n:2,l:UP},{a:'U',l:NX},{a:O7,n:2,l:UP},{a:'U',l:NX},{a:O7,n:4,l:UP},{a:'U',l:NX},{a:O7,n:4,l:UP},{a:'U',l:AL}]}];
+const errCase=(g,d)=>({name:['Erro comum: girar o cubo','Common mistake: rotating the cube'],see:['Exemplo do que não fazer.','An example of what not to do.'],d,err:1,goal:g,setup:invSeq(tok(`${O7} ${O7} U ${O7} ${O7} ${O7} ${O7} U'`)).join(' '),segs:[{a:O7,n:2,l:['1º canto, certo','1st corner, correct']},{a:"y'",l:['erro: girou o cubo inteiro','mistake: rotated the whole cube'],bad:1},{a:O7,n:4,l:['2º canto','2nd corner']}]});
 const twist3=[...twistBase,errCase(['Errado: 1º e 2º andar bagunçados','Wrong: first two layers broken'],['Veja o 2º andar bagunçar','Watch the second layer break'])];
 const twist2=[...twistBase,errCase(['Errado: a base bagunçou','Wrong: the base is broken'],['Veja a base bagunçar','Watch the base break'])];
 const one=(name,d,a,l)=>({name,d,segs:[{a,l}]});
 const GROUPS=[{id:'start',name:['Comece aqui','Start here']},{id:'beg',name:['Iniciante · 3x3','Beginner · 3x3']},{id:'int',name:['Intermediário · último andar','Intermediate · last layer']},{id:'two',name:['Cubo 2x2','2x2 cube']}];
 const LS=[
-{id:'notacao',g:'start',nav:['Notação','Notation'],kick:['Comece aqui','Start here'],title:['Notação','Notation'],n:3,mask:'all',pad:1,
+{id:'pecas',g:'start',nav:['Partes do cubo','Cube parts'],kick:['Comece aqui','Start here'],title:['Partes do cubo','Cube parts'],n:3,mask:'all',parts:1,anyN:1,
+ goal:['O cubo tem 3 tipos de peça: centro, aresta e canto. As lições usam esses nomes o tempo todo.','The cube has 3 piece types: center, edge and corner. The lessons use these names all the time.'],
+ notes:[['<b>Uma peça nunca muda de tipo</b>: canto sempre vai para lugar de canto, aresta para lugar de aresta.','<b>A piece never changes type</b>: a corner always goes to a corner spot, an edge to an edge spot.'],['Quando a lição diz <b>“aresta com {B}”</b>, é a peça de 2 cores que tem {B}. <b>“Canto com {B}”</b> é a de 3 cores.','When a lesson says <b>“edge with {B}”</b>, it means the 2-color piece that has {B}. <b>“Corner with {B}”</b> is the 3-color one.'],['<b>Lado</b> e <b>face</b> são a mesma coisa. A <b>frente</b> é a face virada para você.','<b>Side</b> and <b>face</b> mean the same thing. The <b>front</b> is the face toward you.']]},
+{id:'notacao',g:'start',nav:['Notação','Notation'],kick:['Comece aqui','Start here'],title:['Notação','Notation'],n:3,mask:'all',pad:1,anyN:1,
  goal:["Cada letra gira uma face 90° no sentido horário, olhando de frente para ela. Com apóstrofo (') o giro é anti-horário; com 2, é meia volta.","Each letter turns one face 90° clockwise, as seen when facing it. A prime (') means counterclockwise; a 2 means a half turn."],
  notes:[['<b>R e L\' giram juntos</b>: os dois sobem pela frente. Faces opostas giram em sentidos opostos.','<b>R and L\' turn together</b>: both go up the front. Opposite faces turn in opposite directions.'],['<b>M</b> é a camada do meio (segue o L). Letra minúscula, como <b>r</b> ou <b>f</b>, gira duas camadas juntas.','<b>M</b> is the middle layer (follows L). Lowercase, like <b>r</b> or <b>f</b>, turns two layers together.'],['Ative o <b>Foco</b> (botão ao lado das letras) para ver quais peças cada algoritmo mexe. Toque numa peça para segui-la.','Turn on <b>Focus</b> (next to the letters button) to see which pieces each algorithm moves. Tap a piece to follow it.'],['<b>x, y, z</b> giram o cubo inteiro. As letras ficam presas às posições: F é sempre a face virada para você.','<b>x, y, z</b> rotate the whole cube. Letters stay with positions: F is always the face toward you.']]},
 {id:'e1',g:'beg',nav:['Cruz na base','Base cross'],kick:['3x3 · Etapa 1 de 7','3x3 · Step 1 of 7'],title:['Cruz na base','Base cross'],n:3,mask:'cross',
@@ -645,11 +698,11 @@ const LS=[
  notes:[['<b>Todas as arestas de cima têm {T}?</b> Então alguma do meio está presa. Use o algoritmo da direita naquele lugar para tirá-la.','<b>Every top edge has {T}?</b> Then a middle edge is stuck. Use the right algorithm on that slot to pop it out.'],['Só use arestas <b>sem {T}</b>: as com {T} pertencem ao topo.','Only use edges <b>without {T}</b>: those belong to the top.']]},
 {id:'e4',g:'beg',nav:['Cruz do topo','Top cross'],kick:['3x3 · Etapa 4 de 7','3x3 · Step 4 of 7'],title:['Cruz do topo','Top cross'],n:3,mask:'oll',alg:[{l:['Forma a cruz','Makes the cross'],a:A4,k:0}],
  goal:['Agora só importa o {T} em cima das arestas. Segure a linha na horizontal e o L com os braços atrás e à esquerda.','Only the {T} on top of the edges matters now. Hold the line horizontally and the L with its arms back and left.'],
- cases:[{name:['Linha','Line'],d:['Algoritmo 1×','Algorithm 1×'],segs:[{a:A4,l:['vira cruz','becomes the cross']}]},{name:['L','L shape'],d:['Algoritmo 2×','Algorithm 2×'],segs:[{a:A4,l:['vira linha','becomes a line']},{a:A4,l:['vira cruz','becomes the cross']}]},{name:['Ponto','Dot'],d:['Algoritmo 3×','Algorithm 3×'],segs:[{a:A4,l:['vira L','becomes an L']},{a:'U2',l:['L atrás e à esquerda','L to back-left']},{a:A4,l:['vira linha','becomes a line']},{a:A4,l:['vira cruz','becomes the cross']}]}],
+ cases:[{name:['Linha','Line'],see:['Centro e 2 arestas opostas com {T} em cima: uma reta.','Center and 2 opposite edges with {T} on top: a straight line.'],d:['Algoritmo 1×','Algorithm 1×'],segs:[{a:A4,l:['vira cruz','becomes the cross']}]},{name:['L','L shape'],see:['Centro e 2 arestas vizinhas com {T} em cima.','Center and 2 neighboring edges with {T} on top.'],d:['Algoritmo 2×','Algorithm 2×'],segs:[{a:A4,l:['vira linha','becomes a line']},{a:A4,l:['vira cruz','becomes the cross']}]},{name:['Ponto','Dot'],see:['Só o centro tem {T} em cima; nenhuma aresta.','Only the center shows {T} on top; no edges.'],d:['Algoritmo 3×','Algorithm 3×'],segs:[{a:A4,l:['vira L','becomes an L']},{a:'U2',l:['L atrás e à esquerda','L to back-left']},{a:A4,l:['vira linha','becomes a line']},{a:A4,l:['vira cruz','becomes the cross']}]}],
  notes:[['Ignore os cantos nesta etapa: eles aparecem em cinza.','Ignore the corners in this step: they are gray.'],['Este algoritmo <b>não mexe</b> no 1º e no 2º andar. Se eles bagunçarem, algum movimento saiu errado.','This algorithm <b>never touches</b> the first two layers. If they break, a move went wrong.']]},
 {id:'e5',g:'beg',nav:['Arestas do topo','Top edges'],kick:['3x3 · Etapa 5 de 7','3x3 · Step 5 of 7'],title:['Arestas do topo','Top edges'],n:3,mask:'ple',alg:[{l:['Troca as arestas','Swaps the edges'],a:S5,k:0,nk:'Sune'}],
  goal:['Gire o topo até pelo menos 2 arestas baterem com os centros dos lados. Se forem vizinhas, deixe-as atrás e à direita.','Turn the top until at least 2 edges match their side centers. If they are neighbors, put them back and right.'],
- cases:[{name:['Duas vizinhas certas','Two adjacent correct'],d:['Certas atrás e à direita','Correct ones back and right'],segs:[{a:S5,l:['troca as arestas','swaps the edges']},{a:'U',l:AL}]},{name:['Duas opostas certas','Two opposite correct'],d:['Algoritmo 2×','Algorithm 2×'],segs:[{a:S5,l:['de qualquer lado','from any side']},{a:"y'",l:['certas atrás e à direita','correct ones back and right']},{a:S5,l:['troca as arestas','swaps the edges']},{a:'U',l:AL}]}],
+ cases:[{name:['Duas vizinhas certas','Two adjacent correct'],see:['Girando o topo, 2 arestas lado a lado batem com os centros.','Turning the top, 2 side-by-side edges match their centers.'],d:['Certas atrás e à direita','Correct ones back and right'],segs:[{a:S5,l:['troca as arestas','swaps the edges']},{a:'U',l:AL}]},{name:['Duas opostas certas','Two opposite correct'],see:['Só batem 2 arestas de lados opostos (frente e trás).','Only 2 edges on opposite sides match (front and back).'],d:['Algoritmo 2×','Algorithm 2×'],segs:[{a:S5,l:['de qualquer lado','from any side']},{a:"y'",l:['certas atrás e à direita','correct ones back and right']},{a:S5,l:['troca as arestas','swaps the edges']},{a:'U',l:AL}]}],
  notes:[['Os cantos do topo vão bagunçar. Tudo bem: são as próximas etapas.','Top corners will get mixed up. That’s fine: they come next.']]},
 {id:'e6',g:'beg',nav:['Cantos no lugar','Place corners'],kick:['3x3 · Etapa 6 de 7','3x3 · Step 6 of 7'],title:['Cantos do topo no lugar','Place the top corners'],n:3,mask:'all',alg:[{l:['Roda 3 cantos','Cycles 3 corners'],a:N6,k:0,nk:'Niklas'}],
  goal:['Um canto está no lugar quando suas 3 cores são as dos centros em volta, mesmo girado. Segure um canto certo na frente-direita: ele não se mexe.','A corner is in place when its 3 colors match the surrounding centers, even if twisted. Hold a correct corner at front-right: it stays put.'],
@@ -678,11 +731,70 @@ const LS=[
  cases:corners,notes:[['Cores opostas: branco × amarelo, verde × azul, vermelho × laranja.','Opposite colors: white × yellow, green × blue, red × orange.'],['Dois cantos vizinhos na base precisam ter a <b>mesma cor</b> na face que dividem.','Two neighboring base corners must share the <b>same color</b> on their common face.']]},
 {id:'m2',g:'two',nav:['Cantos no lugar','Place corners'],kick:['2x2 · Etapa 2 de 3','2x2 · Step 2 of 3'],title:['Cantos de cima no lugar','Place the top corners'],n:2,mask:'all',alg:[{l:['Roda 3 cantos','Cycles 3 corners'],a:N6,k:0}],
  goal:['Gire o topo procurando a posição com exatamente 1 canto certo. Segure-o na frente-direita e faça o algoritmo.','Turn the top to find the position with exactly 1 correct corner. Hold it at front-right and do the algorithm.'],
- cases:perm2,notes:[['No 2x2 o canto certo é o que combina com as cores da camada de baixo.','On the 2x2, a correct corner matches the colors of the bottom layer.']]},
+ cases:[...perm2,YT],notes:[['No 2x2 o canto certo é o que combina com as cores da camada de baixo.','On the 2x2, a correct corner matches the colors of the bottom layer.']]},
 {id:'m3',g:'two',nav:['Girar os cantos','Twist corners'],kick:['2x2 · Etapa 3 de 3','2x2 · Step 3 of 3'],title:['Girar os cantos de cima','Twist the top corners'],n:2,mask:'all',alg:[{l:['Repita até o {T} subir','Repeat until {T} faces up'],a:O7,k:0}],
  goal:['Igual à última etapa do 3x3: repita o algoritmo até o {T} subir e gire só o topo entre um canto e outro.','Like the last 3x3 step: repeat until {T} faces up and turn only the top between corners.'],
  cases:twist2,warn:0,notes:[['A base bagunça no meio e volta no final, desde que você gire só o topo entre os cantos.','The base breaks midway and returns at the end, as long as you only turn the top between corners.']]}];
 const TRAIN={id:'treino',free:1,pad:1,n:3,mask:'all',kick:['Treino','Practice'],title:['Treino livre','Free practice'],goal:['Embaralhe e resolva com as etapas que você aprendeu. Use os botões ou o teclado: R, L, U, D, F, B (com Shift, anti-horário).','Scramble and solve with the steps you learned. Use the buttons or the keyboard: R, L, U, D, F, B (Shift for counterclockwise).'],notes:[['No 2x2, siga as 3 etapas do 2x2; no 3x3, as 7 etapas ou o caminho intermediário.','On the 2x2, follow the 3 2x2 steps; on the 3x3, the 7 steps or the intermediate path.']]};
+const SHORT={
+ e1:['Junte as arestas com {B} em volta do centro {T} e desça cada uma quando a cor do lado bater com o centro.','Gather the {B} edges around the {T} center, then drop each one when its side color matches the center.'],
+ e2:['Canto em cima do lugar dele, na frente-direita. Repita o algoritmo até encaixar.','Corner above its slot, at front-right. Repeat the algorithm until it drops in.'],
+ e3:['Aresta sem {T} no topo: alinhe a cor da frente com o centro e encaixe para o lado da cor de cima.','Top edge without {T}: line up its front color with the center and insert it toward its top color.'],
+ e4:['Forme a cruz do topo, com {T} para cima. Só importam as arestas.','Make a {T} cross on top. Only the edges matter.'],
+ e5:['Gire o topo até 2 arestas baterem com os lados. Se forem vizinhas, deixe-as atrás e à direita.','Turn the top until 2 edges match their sides. If they are neighbors, put them back and right.'],
+ e6:['Segure um canto certo na frente-direita: o algoritmo roda os outros 3 até todos ficarem no lugar.','Hold a correct corner at front-right: the algorithm cycles the other 3 until all are in place.'],
+ e7:['Canto na frente-direita: com o {T} olhando para a direita, faça 2×; olhando para você, 4×. Entre um canto e outro, gire só o topo.','Corner at front-right: with {T} facing right, do it 2×; facing you, 4×. Between corners, turn only the top.'],
+ m1:['Monte a camada de baixo ({B}) com cada lado da fileira de baixo de uma cor só.','Build the {B} layer so each side’s bottom row is one color.'],
+ m2:['Segure o canto certo na frente-direita: o algoritmo roda os outros 3.','Hold the correct corner at front-right: the algorithm cycles the other 3.'],
+ m3:['Canto na frente-direita: {T} olhando para a direita = 2×; para você = 4×. Entre cantos, gire só o topo.','Corner at front-right: {T} facing right = 2×; facing you = 4×. Between corners, turn only the top.']};
+const SCR3="R U F' L2 D B' R2 U' F D2 L'",SCR2="R U F' R2 U' F2 R'";
+const HERE={
+ e1:{scr:SCR3,has:['Cubo embaralhado, ou só algumas arestas com {B} no lugar.','A scrambled cube, or just a few {B} edges in place.'],miss:['A cruz embaixo: 4 arestas com {B}, cada uma batendo com o centro do lado.','The bottom cross: 4 {B} edges, each matching its side center.']},
+ e2:{img:'cross',has:['A cruz embaixo, formando um T em cada lado.','The bottom cross, making a T on every side.'],miss:['Os 4 cantos com {B} da base.','The 4 {B} corners of the base.']},
+ e3:{img:'l1',has:['Todo o {B} embaixo e a fileira de baixo de cada lado com uma cor só.','All of {B} on the bottom and each side’s bottom row in one color.'],miss:['As 4 arestas do meio (2º andar).','The 4 middle edges (second layer).']},
+ e4:{img:'f2l',has:['1º e 2º andar prontos: as 2 fileiras de baixo de cada lado completas.','First two layers done: the 2 bottom rows of every side complete.'],miss:['A cruz no topo. Hoje você vê um ponto, um L ou uma linha com {T}.','The top cross. Right now you see a dot, an L or a line of {T}.']},
+ e5:{img:'oll',has:['A cruz no topo: as 4 arestas com {T} para cima.','The top cross: all 4 edges with {T} facing up.'],miss:['As arestas do topo baterem com os centros dos lados.','The top edges matching the side centers.']},
+ e6:{img:'ple',has:['A cruz do topo ({T}) com as 4 arestas batendo com os lados.','The top cross ({T}) with all 4 edges matching the sides.'],miss:['Os cantos do topo no lugar: cores iguais às dos 3 centros em volta.','The top corners in place: colors equal to the 3 centers around them.'],also:['Topo todo {T}, mas as laterais dos cantos não batem? Você ainda está aqui: veja o último caso.','Whole top {T} but the corner sides don’t match? You are still here: see the last case.']},
+ e7:{state:'e7',has:['Todos os cantos no lugar: as cores batem com os centros, mesmo girados.','Every corner in place: colors match the centers, even if twisted.'],miss:['Virar os cantos que estão com {T} para o lado.','Twist the corners that have {T} facing sideways.'],also:['Terminou com o topo todo {T} e cantos trocados? Eles não estavam no lugar: volte para a etapa 6 e depois repita esta.','Ended with the whole top {T} but corners swapped? They weren’t in place: go back to step 6, then repeat this one.']},
+ m1:{scr:SCR2,has:['2x2 embaralhado.','A scrambled 2x2.'],miss:['A camada de baixo: todo o {B} embaixo e a fileira de baixo de cada lado com uma cor só.','The bottom layer: all of {B} down and each side’s bottom row in one color.']},
+ m2:{img:'l1',has:['A camada de baixo pronta.','The bottom layer done.'],miss:['Os 4 cantos de cima no lugar, combinando com a camada de baixo.','The 4 top corners in place, matching the bottom layer.'],also:['Topo todo {T}, mas as laterais trocadas? Você está aqui.','Whole top {T} but the sides swapped? You are here.']},
+ m3:{state:'m3',has:['Cantos de cima no lugar, alguns com {T} de lado.','Top corners in place, some with {T} sideways.'],miss:['Virar esses cantos até o {T} subir.','Twist them until {T} faces up.'],also:['Terminou com o topo todo {T} e cantos trocados? Volte para a etapa 2 e depois repita esta.','Ended with the whole top {T} but corners swapped? Go back to step 2, then repeat this one.']},
+ o1:{img:'f2l',has:['1º e 2º andar prontos.','First two layers done.'],miss:['A cruz no topo (ponto, L ou linha com {T}).','The top cross (dot, L or line of {T}).']},
+ o2:{img:'oll',has:['A cruz no topo.','The top cross.'],miss:['O topo inteiro {T}: falta virar os cantos.','The whole top {T}: the corners still need twisting.']},
+ p1:{img:'ollt',has:['O topo inteiro {T}.','The whole top {T}.'],miss:['Os cantos com as laterais certas. Procure os faróis.','Corners with correct sides. Look for the headlights.']},
+ p2:{state:'p2',has:['Topo {T} e faróis em todos os lados.','Top {T} and headlights on every side.'],miss:['Só as arestas do topo.','Only the top edges.']}};
+function renderHere(l){const el=$('here'),h=HERE[l.id];if(!h){el.hidden=true;el.innerHTML='';return}
+  const cb=makeCube(l.n);let mf=MASK.all;
+  if(h.scr)applySeq(cb,tok(h.scr));else if(h.state){const x=LS.find(z=>z.id===h.state);applySeq(cb,caseSetup(x.cases[0]))}else mf=MASK[h.img];
+  el.hidden=false;el.innerHTML=`${isoSVG(cb,mf)}<div><small>${ui('hereH')}</small><p><b>${ui('hasL')}</b> ${esc(tr(h.has))}</p><p><b>${ui('missL')}</b> ${esc(tr(h.miss))}</p>${h.also?`<p class="also">→ ${esc(tr(h.also))}</p>`:''}</div>`}
+/* cube parts lesson */
+let partSel=null;
+const extN=(h,m)=>h.filter(v=>Math.abs(Math.abs(v)-m)<.01).length;
+const PARTS=[
+ {k:'cen',g:0,t:['Centro','Center'],syn:['também chamado de miolo','also called center piece'],cnt:n=>n<3?0:6*(n-2)**2,col:['1 cor','1 color'],
+  d:['Fica no meio de cada face e tem 1 cor só. No 3x3 ele nunca sai do lugar: é o centro que diz qual é a cor daquela face.','Sits in the middle of each face with a single color. On the 3x3 it never moves: the center tells you the color of that face.'],
+  dBig:['No 4x4 e no 5x5 há vários centros por face e eles se movem. No 5x5, o do meio fica fixo.','On the 4x4 and 5x5 each face has several centers and they move. On the 5x5 the very middle one stays put.'],
+  m:(h,n)=>extN(h,(n-1)/2)===1},
+ {k:'edge',g:0,t:['Aresta','Edge'],syn:['também chamada de meio, lateral ou pétala (na margarida)','also called a side piece or petal (in the daisy)'],cnt:n=>n<3?0:12*(n-2),col:['2 cores','2 colors'],
+  d:['Fica entre dois cantos e tem 2 cores. “Aresta com {B}” é a peça de 2 cores que tem {B}.','Sits between two corners and has 2 colors. “Edge with {B}” is the 2-color piece that has {B}.'],
+  m:(h,n)=>extN(h,(n-1)/2)===2},
+ {k:'corner',g:0,t:['Canto','Corner'],syn:['também chamado de quina ou ponta','also called a tip'],cnt:()=>8,col:['3 cores','3 colors'],
+  d:['Fica nas pontas e tem 3 cores. Só está certo quando as 3 cores combinam com os lados em volta.','Sits at the tips and has 3 colors. It is only right when all 3 colors match the sides around it.'],
+  m:(h,n)=>extN(h,(n-1)/2)===3},
+ {k:'bot',g:1,t:['Base · 1º andar','Base · 1st layer'],syn:['a camada de baixo, onde fica o {B}','the bottom layer, where {B} goes'],
+  d:['É por onde a solução começa: primeiro a cruz, depois os cantos.','The solve starts here: first the cross, then the corners.'],m:(h,n)=>h[1]<-(n-1)/2+.01},
+ {k:'mid',g:1,t:['Meio · 2º andar','Middle · 2nd layer'],syn:['a camada do meio','the middle layer'],
+  d:['No 3x3 tem só 4 arestas para encaixar (etapa 3).','On the 3x3 it has only 4 edges to insert (step 3).'],m:(h,n)=>Math.abs(h[1])<(n-1)/2-.01},
+ {k:'top',g:1,t:['Topo · último andar','Top · last layer'],syn:['a camada de cima, onde fica o {T}','the top layer, where {T} goes'],
+  d:['É resolvido por último, nas etapas 4 a 7.','It is solved last, in steps 4 to 7.'],m:(h,n)=>h[1]>(n-1)/2-.01},
+ {k:'fr',g:1,t:['Frente-direita','Front-right'],syn:['a coluna entre a frente e a direita','the column between the front and the right'],
+  d:['As lições pedem muito “canto na frente-direita”: é o canto de cima desta coluna, mais perto de você e à direita.','Lessons often say “corner at front-right”: the top corner of this column, closest to you and on the right.'],m:(h,n)=>h[0]>(n-1)/2-.01&&h[2]>(n-1)/2-.01}];
+function partsHTML(){const n=cube?cube.n:L.n,P=PARTS.filter(p=>p.g||p.cnt(n)>0).filter(p=>!(n===2&&p.k==='mid')),sel=P.find(p=>p.k===partSel);
+  const chips=g=>`<div class="pchips">${P.filter(p=>p.g===g).map(p=>`<button data-p="${p.k}" aria-pressed="${p.k===partSel}">${esc(tr(p.t))}${p.cnt?`<i>${p.cnt(n)}</i>`:''}</button>`).join('')}</div>`;
+  const info=sel?`<div class="pinfo"><b>${esc(tr(sel.t))}${sel.col?' · '+esc(tr(sel.col)):''}</b><small>${esc(tr(sel.syn))}</small><p>${esc(tr(n>3&&sel.dBig?sel.dBig:sel.d))}</p></div>`:`<div class="pinfo"><p>${ui('partsTap')}${n===2?(lang==='en'?' The 2x2 has corners only.':' O 2x2 só tem cantos.'):''}</p></div>`;
+  return `<p class="pgrp">${ui('partsG')}</p>${chips(0)}<p class="pgrp">${ui('layersG')}</p>${chips(1)}${info}`}
+function pickPart(k){partSel=partSel===k?null:k;const p=PARTS.find(x=>x.k===partSel),n=cube.n;maskFn=p?(h=>p.m(h,n)):MASK.all;$('legend').style.display=p?'flex':'none';paint();$('extra').innerHTML=partsHTML()}
+LS.forEach(l=>{if(SHORT[l.id])l.goal=SHORT[l.id]});
 const COUNT=LS.length;
 
 /* ================= storage ================= */
@@ -807,15 +919,18 @@ function catDone(){const c=curCase();if(c&&!c.err&&isSolved(cube))catYay()}
 function catLayout(){const v=$('view'),d=document.querySelector('.dock'),c=$('cat');if(!v||!d||!c)return;v.classList.remove('tight','tiny');if(!catOn)return;
   const w=v.clientWidth,dw=d.offsetWidth,cw=140;if((w-dw)/2>=cw+12)return;v.classList.add(w-dw-cw>=36?'tight':'tiny')}
 const catLook=on=>{const el=$('cat');if(el)el.classList.toggle('look',!!on)};
-function catCube(){const g=$('mini');if(!catOn||!g||!cube)return;const s=19,k=.866,T=[0,-s],Rr=[k*s,-s/2],B=[0,0],Lp=[-k*s,-s/2],BL=[-k*s,s/2],BT=[0,s],n=cube.n,ix=v=>cube.vals.indexOf(v);
+function isoPaths(cb,mf,s){const k=.866,T=[0,-s],Rr=[k*s,-s/2],B=[0,0],Lp=[-k*s,-s/2],BL=[-k*s,s/2],BT=[0,s],n=cb.n,ix=v=>cb.vals.indexOf(v);
   const sub=(p,q)=>[p[0]-q[0],p[1]-q[1]];
   const F=[{nrm:[0,1,0],O:T,a:sub(Rr,T),b:sub(Lp,T),uv:p=>[ix(p[0]),ix(p[2])]},{nrm:[0,0,1],O:Lp,a:sub(B,Lp),b:sub(BL,Lp),uv:p=>[ix(p[0]),n-1-ix(p[1])]},{nrm:[1,0,0],O:B,a:sub(Rr,B),b:sub(BT,B),uv:p=>[n-1-ix(p[2]),n-1-ix(p[1])]}];
   const P=(f,u,v)=>[f.O[0]+f.a[0]*u/n+f.b[0]*v/n,f.O[1]+f.a[1]*u/n+f.b[1]*v/n];
   let h=F.map(f=>`<path d="M${[P(f,0,0),P(f,n,0),P(f,n,n),P(f,0,n)].map(q=>q.map(x=>x.toFixed(1)).join(' ')).join('L')}Z" fill="#141518" stroke="#202227" stroke-width="1.6" stroke-linejoin="round"/>`).join('');
-  for(const c of cube.cs)for(const st of c.st){const w=mul(c.rot,st.n);const f=F.find(f=>veq(f.nrm,w));if(!f)continue;const[u,v]=f.uv(c.pos);
+  for(const c of cb.cs)for(const st of c.st){const w=mul(c.rot,st.n);const f=F.find(f=>veq(f.nrm,w));if(!f)continue;const[u,v]=f.uv(c.pos);
     const pts=[P(f,u,v),P(f,u+1,v),P(f,u+1,v+1),P(f,u,v+1)],cx=pts.reduce((a,q)=>a+q[0],0)/4,cy=pts.reduce((a,q)=>a+q[1],0)/4;
-    h+=`<path d="M${pts.map(q=>[(cx+(q[0]-cx)*.8).toFixed(1),(cy+(q[1]-cy)*.8).toFixed(1)].join(' ')).join('L')}Z" fill="${maskFn(c.home,st.f)?fcol(st.f):GRAY}"/>`}
-  g.innerHTML=h}
+    h+=`<path d="M${pts.map(q=>[(cx+(q[0]-cx)*.8).toFixed(1),(cy+(q[1]-cy)*.8).toFixed(1)].join(' ')).join('L')}Z" fill="${mf(c.home,st.f)?fcol(st.f):GRAY}"/>`}
+  return h}
+function catCube(){const g=$('mini');if(!catOn||!g||!cube)return;g.innerHTML=isoPaths(cube,maskFn,19)}
+const isoSVG=(cb,mf)=>`<svg viewBox="-48 -52 96 104" aria-hidden="true">${isoPaths(cb,mf,46)}</svg>`;
+
 $('cat').addEventListener('click',()=>{const el=$('cat');el.classList.add('pet');setTimeout(()=>el.classList.remove('pet'),1100)});
 $('bAnim').onclick=()=>{animOn=!animOn;save();$('bAnim').setAttribute('aria-pressed',animOn)};
 $('bCat').onclick=()=>{catOn=!catOn;save();$('bCat').setAttribute('aria-pressed',catOn);$('cat').classList.toggle('off',!catOn);catCube();catLayout()};
@@ -856,7 +971,7 @@ function fwd(){if(playing||!seq.length)return;const g0=gen;stepQ=stepQ.then(asyn
 function back(){if(playing||!seq.length)return;const g0=gen;stepQ=stepQ.then(async()=>{if(g0!==gen||i<=0)return;const t=inv(seq[i-1]);showMove(t,i-1);badge(0);if(!await run(t)||g0!==gen)return;i--;render()});return stepQ}
 function render(){
   pills();requestAnimationFrame(()=>catLayout());const pad=L&&L.pad,noSeq=!pad&&!curCase();$('grpPlayer').style.display=pad||noSeq?'none':'flex';
-  if(noSeq){$('strip').innerHTML=`<span class="empty">${ui(L&&L.sr?'srEmpty':'emptyPad')}</span>`;return}
+  if(noSeq){$('strip').innerHTML=`<span class="empty">${ui(L&&L.sr?'srEmpty':L&&L.parts?'partsTap':'emptyPad')}</span>`;return}
   $('bBack').disabled=i===0;$('bFwd').disabled=i>=seq.length;
   $('playIco').innerHTML=playing?'<path d="M6.5 5h3.8v14H6.5zM13.7 5h3.8v14h-3.8z"/>':'<path d="M7.5 5v14l11.5-7z"/>';
   $('bPlay').setAttribute('aria-label',ui(playing?'aPause':'aPlay'));
@@ -873,7 +988,7 @@ $('spdSel').addEventListener('change',e=>setSpeed(+e.target.value));
 
 /* ================= pad / practice ================= */
 function padMove(t,ms,rec=true){queue=queue.then(async()=>{$('mvN').textContent=' ';mvSet(t);$('mvS').textContent=mdesc(t);const ok=await run(t,ms);if(!ok)return;if(rec)hist.push(t);render();const ok2=scrambled&&isSolved(cube);badge(ok2);if(ok2)catYay()});return queue}
-function resetFree(){gen++;queue=Promise.resolve();busy=false;hist=[];scrambled=false;resetCube(cube);sync();badge(0);$('mvN').textContent=' ';mvSet(ui('ready'),1);$('mvS').textContent=L.free?ui('scrToStart'):ui('tapMove');render()}
+function resetFree(){gen++;queue=Promise.resolve();busy=false;hist=[];scrambled=false;resetCube(cube);sync();badge(0);$('mvN').textContent=' ';mvSet(L.parts?tr(L.title):ui('ready'),1);$('mvS').textContent=L.free?ui('scrToStart'):L.parts?ui('partsTap'):ui('tapMove');render()}
 function scramble(){resetFree();const out=toApp(scrambleWCA(cube.n));
   out.forEach(t=>padMove(t,animOn?(cube.n>3?40:70):0,false));queue=queue.then(()=>{scrambled=true;hist=[];$('mvN').textContent=ui('scrambled');mvSet(out.length+(lang==='en'?' moves':' mov.'),1);$('mvS').textContent=out.join(' ');render()})}
 function undo(){if(!hist.length||busy)return;padMove(inv(hist.pop()),undefined,false)}
@@ -881,6 +996,7 @@ function padHTML(l){const R=S[lang].rows,n=cube.n,base6=[['R',0],['L',1],['U',2]
   const tools=l.free?`<div class="tools"><button class="tb pri" data-act="scr">${ui('scramble')}</button><button class="tb" data-act="undo">${ui('undo')}</button><button class="tb" data-act="reset">${ui('reset')}</button></div>`:`<div class="tools"><button class="tb" data-act="undo">${ui('undo')}</button><button class="tb" data-act="reset">${ui('reset')}</button></div>`;
   return tools+`<h3>${ui('movesH')}</h3><div class="pad">${rows}</div>`}
 $('extra').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p){pickPart(b.dataset.p);return}
   if(b.dataset.m){if(hist.length>200)hist.shift();padMove(b.dataset.m)}
   else if(b.dataset.size){const n=+b.dataset.size;if(cube.n!==n){L.n=n;build(n);resetFree();$('extra').innerHTML=padHTML(L)}}
   else if(b.dataset.act==='scr')scramble();else if(b.dataset.act==='undo')undo();else if(b.dataset.act==='reset')resetFree()});
@@ -915,17 +1031,18 @@ function renderNav(){const ls0=lessonsFor(cubeN),N=ls0.length,d=doneCount();
   $('nav').innerHTML=h}
 $('nav').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}const b=e.target.closest('[data-id]');if(b)location.hash=b.dataset.id});
 function showSide(sr){$('lessonSide').style.display=sr?'none':'';$('srSide').style.display=sr?'':'none'}
-function openLesson(l){if(l.id==='notacao'||l.free)l.n=cubeN;showSide(false);L=l;an=null;follow=-1;$('exWrap').style.display=l.cases?'':'none';gen++;playing=false;busy=false;queue=Promise.resolve();hist=[];scrambled=false;
+function openLesson(l){if(l.anyN||l.free)l.n=cubeN;showSide(false);L=l;an=null;follow=-1;$('exWrap').style.display=l.cases?'':'none';gen++;playing=false;busy=false;queue=Promise.resolve();hist=[];scrambled=false;
   maskFn=MASK[l.mask];recenter();if(!cube||cube.n!==l.n)build(l.n);else paint();
   $('legend').style.display=l.mask==='all'?'none':'flex';
-  $('kick').textContent=tr(l.kick)+(l.id==='notacao'||l.free?' · '+l.n+'×'+l.n:'');$('ttl').textContent=tr(l.title);$('goal').textContent=tr(l.goal);
+  $('kick').textContent=tr(l.kick)+(l.anyN||l.free?' · '+l.n+'×'+l.n:'');$('ttl').textContent=tr(l.title);$('goal').textContent=tr(l.goal);
+  renderStepper(l);$('notesWrap').open=false;$('exWrap').open=false;
   $('algsWrap').style.display=l.alg?'':'none';
   $('algs').innerHTML=(l.alg||[]).map(x=>`<div class="algc"><small>${esc(tr(x.l))}${x.nk?' · '+esc(x.nk):''}</small><b>${esc(x.a)}</b></div>`).join('');
   $('casesWrap').style.display=l.cases?'':'none';
-  $('cases').innerHTML=(l.cases||[]).map((c,k)=>`<button class="case${c.err?' err':''}" aria-pressed="false" data-k="${k}">${preview(c,l.n,maskFn)}<div><b>${esc(tr(c.name))}</b><span>${esc(tr(c.d))}</span></div></button>`).join('');
+  $('cases').innerHTML=(l.cases||[]).map((c,k)=>`<button class="case${c.err?' err':''}" aria-pressed="false" data-k="${k}">${preview(c,l.n,maskFn)}<div><b>${esc(tr(c.name))}</b><span>${esc(tr(c.see||c.d))}</span>${c.see?`<em>${esc(tr(c.d))}</em>`:''}</div></button>`).join('');
   $('notesWrap').style.display=l.notes?'':'none';
   $('notes').innerHTML=(l.notes||[]).map((t,j)=>`<li class="${l.warn!=null&&j>=l.warn?'w':''}"><span>${tr(t)}</span></li>`).join('');
-  $('extra').innerHTML=l.pad?padHTML(l):'';
+  partSel=null;$('extra').innerHTML=l.pad?padHTML(l):l.parts?partsHTML():'';renderHere(l);
   const list=lessonsFor(cubeN);doneBtn();$('bDone').style.display=l.free?'none':'';$('bNext').style.display=!l.free&&list[list.indexOf(l)+1]?'':'none';
   renderNav();
   if(l.cases){const k=pendingCase!=null&&pendingCase<l.cases.length?pendingCase:0;pendingCase=null;loadCase(k)}else{seq=[];i=0;resetFree()}
@@ -1015,6 +1132,37 @@ function tRelease(){const now=performance.now();
 $('srSide').addEventListener('pointerdown',e=>{if(e.target.closest('#tBtn')||(e.target.closest('#tCard')&&tm.st!=='idle'&&tm.st!=='done')){e.preventDefault();tPress()}});
 $('srSide').addEventListener('pointerup',e=>{if(e.target.closest('#tCard'))tRelease()});
 
+/* ================= stepper + "where am I?" assistant ================= */
+function renderStepper(l){const el=$('stepper');if(!el)return;const grp=l.g&&l.g!=='start'?lessonsFor(cubeN).filter(x=>x.g===l.g):[];
+  if(!grp.length){el.innerHTML=l.free?'':`<button class="wl" data-where="1" style="margin-left:0">${ui('where')}</button>`;return}
+  el.innerHTML=grp.map((x,j)=>`<button data-id="${x.id}" class="${x===l?'cur':''}${done.has(x.id)&&x!==l?' dn':''}" title="${esc(tr(x.nav))}" aria-label="${j+1}. ${esc(tr(x.nav))}">${done.has(x.id)&&x!==l?'✓':j+1}</button>`).join('')+`<button class="wl" data-where="1">${ui('where')}</button>`}
+$('stepper').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.where){wizOpen();return}if(b.dataset.id){location.hash=b.dataset.id;$('side').scrollTop=0}});
+const WQ={3:[
+ {q:['A cruz de baixo ({B}) está pronta?','Is the bottom cross ({B}) done?'],sub:['Com o {B} para baixo: as 4 arestas formam uma cruz e cada uma bate com o centro do lado (um T em cada face).','With {B} down: the 4 edges form a cross and each one matches its side center (a T on every face).'],mask:'cross',go:'e1'},
+ {q:['A camada de baixo está completa?','Is the bottom layer complete?'],sub:['Todo o {B} pronto e a fileira de baixo de cada lado com uma cor só.','The whole {B} face is done and each side’s bottom row is one color.'],mask:'l1',go:'e2'},
+ {q:['O segundo andar está pronto?','Is the second layer done?'],sub:['As duas fileiras de baixo de cada lado estão completas.','The two bottom rows of every side are complete.'],mask:'f2l',go:'e3'},
+ {q:['A cruz do topo ({T}) está formada?','Is the top cross ({T}) done?'],sub:['As 4 arestas de cima mostram {T} no topo. Ignore os cantos.','All 4 top edges show {T} on top. Ignore the corners.'],mask:'oll',go:'e4'},
+ {q:['As arestas de cima batem com os lados?','Do the top edges match the sides?'],sub:['Girando o topo, as 4 arestas ficam com a cor do lado igual à do centro.','Turning the top, all 4 edges have their side color equal to the center.'],mask:'ple',go:'e5'},
+ {q:['Os 4 cantos de cima estão no lugar?','Are all 4 top corners in place?'],sub:['Cada canto tem as cores dos 3 centros em volta, mesmo que o {T} esteja virado para o lado. Topo todo {T} não basta: olhe as laterais.','Each corner has the colors of the 3 centers around it, even if its {T} faces sideways. A full {T} top is not enough: check the sides.'],mask:'all',state:'e7',go:'e6',yes:'e7'}],
+ 2:[
+ {q:['A primeira camada está pronta?','Is the first layer done?'],sub:['Todo o {B} pronto e a fileira de baixo de cada lado com uma cor só.','The {B} face is complete and each side’s bottom row is one color.'],mask:'l1',go:'m1'},
+ {q:['Os cantos de cima estão no lugar?','Are the top corners in place?'],sub:['As cores laterais de cada canto combinam com a camada de baixo, mesmo girados.','Each corner’s side colors match the bottom layer, even if twisted.'],mask:'all',state:'m3',go:'m2',yes:'m3'}]};
+let wz={i:0,res:null};
+function wizOpen(){wz={i:0,res:null};$('wiz').hidden=false;wizDraw();setTimeout(()=>{const b=$('wizBody').querySelector('button');if(b)b.focus()},30)}
+function wizClose(){$('wiz').hidden=true}
+function wizDraw(){const Q=WQ[cubeN],B=$('wizBody');
+  if(!Q){B.innerHTML=`<h3 class="wq">${ui('where')}</h3><p class="wsub">${ui('wizBig')}</p><button class="tb pri wgo" data-a="notation">${esc(tr(LS[0].title))}</button>`;return}
+  if(wz.res){const l=LS.find(x=>x.id===wz.res);const cb=makeCube(l.n);if(l.cases)applySeq(cb,caseSetup(l.cases[0]));
+    B.innerHTML=`<p class="kick">${ui('wizFound')}</p><h3 class="wq">${esc(tr(l.kick))}<br>${esc(tr(l.title))}</h3><p class="wsub">${esc(tr(l.goal))}</p><div class="wimg">${isoSVG(cb,MASK[l.mask])}</div><button class="tb pri wgo" data-a="go">${ui('wizGo')}</button><button class="wback" data-a="again">${ui('wizAgain')}</button>`;return}
+  const q=Q[wz.i],cb=makeCube(cubeN);if(q.state){const l=LS.find(x=>x.id===q.state);applySeq(cb,caseSetup(l.cases[0]))}
+  B.innerHTML=`<div class="wprog">${Q.map((_,j)=>`<i class="${j<=wz.i?'on':''}"></i>`).join('')}</div><p class="kick">${ui('wizStep',{i:wz.i+1,n:Q.length})}</p><h3 class="wq">${esc(tr(q.q))}</h3><p class="wsub">${esc(tr(q.sub))}</p><div class="wimg">${isoSVG(cb,MASK[q.mask])}</div><div class="wbtns"><button class="tb" data-a="no">${ui('wizNo')}</button><button class="tb pri" data-a="yes">${ui('wizYes')}</button></div>${wz.i?`<button class="wback" data-a="back">${ui('wizBack')}</button>`:''}`}
+$('wizBody').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,Q=WQ[cubeN];
+  if(a==='no'){wz.res=Q[wz.i].go}else if(a==='yes'){if(wz.i===Q.length-1)wz.res=Q[wz.i].yes;else wz.i++}else if(a==='back'){wz.i=Math.max(0,wz.i-1)}else if(a==='again'){wz={i:0,res:null}}
+  else if(a==='go'){const id=wz.res;wizClose();if(location.hash.slice(1)===id)route();else location.hash=id;$('side').scrollTop=0;return}else if(a==='notation'){wizClose();location.hash='notacao';return}
+  wizDraw()});
+$('wizX').onclick=wizClose;$('wiz').addEventListener('click',e=>{if(e.target.id==='wiz')wizClose()});
+$('bWhere').onclick=wizOpen;
+
 function setView(v){viewMode=v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
   $('app').style.display=v==='algs'?'none':'';$('algv').classList.toggle('on',v==='algs');$('app').classList.toggle('train',v==='train'||v==='speed');
   if(v==='algs')renderAlgs();else requestAnimationFrame(fit)}
@@ -1048,7 +1196,7 @@ function applyStatic(){document.documentElement.lang=lang==='en'?'en':'pt-BR';
   $('bCat').setAttribute('aria-pressed',catOn);$('bAnim').setAttribute('aria-pressed',animOn);$('cat').classList.toggle('off',!catOn);$('bFaces').classList.toggle('off',faces);$('bFaces2').setAttribute('aria-pressed',faces);$('bFocus').classList.toggle('off',focus);cubeUI();if(cube)paint()}
 function refresh(){applyStatic();if(viewMode==='algs')renderAlgs();else if(viewMode==='speed'){renderSR();render();if(!seq.length){mvSet(ui('scrambledT'),1);$('mvS').textContent=ui('copyHint')}}
   else if(L){const keep=L.cases?ci:null,keepI=i;if(L.cases){pendingCase=keep;openLesson(L);if(keepI)setState(keepI)}else{paint();openLessonText(L)}}renderNav()}
-function openLessonText(l){$('kick').textContent=tr(l.kick)+(l.id==='notacao'||l.free?' · '+l.n+'×'+l.n:'');$('ttl').textContent=tr(l.title);$('goal').textContent=tr(l.goal);$('notes').innerHTML=(l.notes||[]).map(t=>`<li><span>${tr(t)}</span></li>`).join('');$('extra').innerHTML=l.pad?padHTML(l):'';render()}
+function openLessonText(l){$('kick').textContent=tr(l.kick)+(l.anyN||l.free?' · '+l.n+'×'+l.n:'');$('ttl').textContent=tr(l.title);$('goal').textContent=tr(l.goal);$('notes').innerHTML=(l.notes||[]).map(t=>`<li><span>${tr(t)}</span></li>`).join('');$('extra').innerHTML=l.pad?padHTML(l):l.parts?partsHTML():'';renderHere(l);render()}
 $('bLang').onclick=()=>{lang=lang==='en'?'pt':'en';save();refresh()};
 $('bTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';save();applyStatic()};
 $('bSet').onclick=e=>{e.stopPropagation();const on=!$('pop').classList.contains('on');$('pop').classList.toggle('on',on);$('bSet').setAttribute('aria-expanded',on)};
@@ -1057,7 +1205,8 @@ $('pop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.l){lang=b.dataset.l;save();refresh()}else if(b.dataset.t){theme=b.dataset.t;save();applyStatic()}else if(b.dataset.c){base=b.dataset.c;setBase(base);save();refresh()}});
 document.addEventListener('keyup',e=>{if(viewMode==='speed'&&e.key===' '){e.preventDefault();tRelease()}});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey||viewMode==='algs')return;
-  if(e.key==='Escape'){$('pop').classList.remove('on');return}
+  if(e.key==='Escape'){$('pop').classList.remove('on');wizClose();return}
+  if(!$('wiz').hidden)return;
   if(viewMode==='speed'){if(tm.st==='run'){e.preventDefault();tPress();return}if(e.key===' '){e.preventDefault();if(!e.repeat)tPress();return}if(e.key==='ArrowRight')fwd();else if(e.key==='ArrowLeft')back();return}
   if(e.key==='-'||e.key==='+'||e.key==='='){const j=SPEEDS.indexOf(speed);setSpeed(SPEEDS[Math.max(0,Math.min(SPEEDS.length-1,j+(e.key==='-'?-1:1)))]);return}
   if(L&&L.pad){const k=e.key.toUpperCase();if(k.length===1&&'RLUDFB'.includes(k)){e.preventDefault();padMove(k+(e.shiftKey?"'":''))}return}
