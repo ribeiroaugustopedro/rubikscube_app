@@ -20,6 +20,9 @@ An interactive Rubik's Cube trainer that runs entirely in the browser, from 2x2 
   - official-notation scrambles;
   - a WCA-style timer (15 s inspection, +2, DNF) with per-size best times;
   - an optimal 2x2 solution, a Kociemba 3x3 solution and a step-by-step method solution, with replay.
+- **Magu:** an original cartoon mascot inspired by Pedro's ragdoll cat. She sits in a loaf pose holding
+  a mini cube that mirrors the real one. She taps it on every move, watches the timer during speedruns
+  and celebrates when the cube is solved.
 - **Personalization:** cube-size filter, light and dark themes, PT-BR and EN, a selectable base color,
   face letters, and the Magu mascot on or off.
 
