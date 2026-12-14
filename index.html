@@ -1087,6 +1087,18 @@ $('extra').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 
 /* ================= diagrams ================= */
 const caseSetup=c=>c.setup?tok(c.setup):invSeq(expand(c));
+/* realistic case ends: each case finishes at the state its step really leaves (later pieces still mixed) */
+(()=>{const L_=id=>LS.find(l=>l.id===id),SU=c=>c.setup?tok(c.setup):invSeq(expand(c));const J=(...a)=>a.map(x=>Array.isArray(x)?x.join(' '):x).join(' ');
+ const T7=SU(L_('e7').cases[0]),P6=SU(L_('e6').cases[0]),S5s=SU(L_('e5').cases[0]),O4=SU(L_('e4').cases[2]),F3=SU(L_('e3').cases[0]),C2s=SU(L_('e2').cases[0]);
+ const T2=SU(L_('m3').cases[0]),P2c=SU(L_('m2').cases[0]);
+ const PP2=SU(L_('p2').cases[0]),PP1=SU(L_('p1').cases[0]),OO2=SU(L_('o2').cases[0]);
+ const OUT="R U F' L2 D B' R2 U' F D2",F2a=SU(L_('f2').cases[0]),V2a=SU(L_('v2').cases[0]);
+ const REST={e6:J(T7),e5:J(T7,P6),e4:J(T7,P6,S5s),e3:J(T7,P6,S5s,O4),e2:J(T7,P6,S5s,O4,F3),e1:J(T7,P6,S5s,O4,F3,C2s),
+  m2:J(T2),m1:J(T2,P2c),p1:J(PP2),o2:J(PP2,PP1),o1:J(PP2,PP1,OO2),f1:J(F2a),f2:OUT,f4:J(invSeq(tok(S5))),v1:J(V2a),v2:OUT};
+ const DONE={e1:['Cruz pronta','Cross done'],e2:['Canto encaixado','Corner in'],e3:['Aresta encaixada','Edge in'],e4:['Cruz do topo pronta','Top cross done'],e5:['Arestas certas · faltam os cantos','Edges done · corners next'],e6:['Cantos no lugar · falta girar','Corners placed · twist next'],
+  m1:['Canto encaixado','Corner in'],m2:['Cantos no lugar · falta girar','Corners placed · twist next'],o1:['Cruz pronta','Cross done'],o2:['Topo todo {T}','Whole top {T}'],p1:['Cantos certos · faltam as arestas','Corners done · edges next'],
+  f1:['Peças no centro','Pieces in the center'],f2:['Aresta em par','Edge paired'],f4:['Aresta virada · siga a cruz','Edge flipped · continue the cross'],v1:['Peças no centro','Pieces in the center'],v2:['Aresta completa','Edge complete']};
+ for(const id in REST){const l=L_(id);l.cases=l.cases.map(c=>c.setup?c:{...c,setup:J(REST[id],SU(c)),goal:c.goal||DONE[id]})}})();
 function preview(c,n,mf,arrows){const cb=makeCube(n);for(const t of caseSetup(c))doMove(cb,t);
   const m=cb.m,vals=cb.vals,cs=n===2?29:n===3?20:n===4?15:12,g=3,b=6,o=b+g+2,S2=o*2+vals.length*cs+(vals.length-1)*g,ix=v=>vals.indexOf(v),out=[];
   for(const p of cb.cs){if(p.pos[1]!==m)continue;for(const s of p.st){const w=mul(p.rot,s.n),x=o+ix(p.pos[0])*(cs+g),y=o+ix(p.pos[2])*(cs+g);let r;
@@ -1312,7 +1324,7 @@ if(SPEEDS.includes(pref.speed))speed=pref.speed;$('spdSel').value=String(speed);
 applyStatic();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cube)buildLabels(cube.n)});
 route();
-window.__cubo={get SR(){return SR},get sr(){return sr},scrambleWCA,toApp,methodSolve3,solve2opt,LS,makeCube,doMove,isSolved,tok,invSeq,caseSetup,expand,get cube(){return cube},get i(){return i},get seq(){return seq},get FC(){return FC},jump:k=>setState(k)};
+window.__cubo={get SR(){return SR},get sr(){return sr},scrambleWCA,toApp,methodSolve3,solve2opt,LS,makeCube,doMove,isSolved,tok,invSeq,caseSetup,expand,get cube(){return cube},get i(){return i},get seq(){return seq},get FC(){return FC},jump:k=>setState(k),MASK};
 }
 </script>
 </body>
