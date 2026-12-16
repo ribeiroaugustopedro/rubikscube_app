@@ -7,8 +7,12 @@ An interactive Rubik's Cube trainer that runs entirely in the browser, from 2x2 
 ## Features
 
 - **Learn**
-  - 3x3 beginner method (7 steps) and an intermediate 4-look last layer
-    (2-look OLL + 2-look PLL, 16 algorithms); 2x2 (3 steps); notation for every size.
+  - Lessons grouped by level (Basic / Intermediate / Advanced) for each cube size; levels
+    not written yet show a short "coming soon" description.
+  - 3x3 basic layer method (7 steps) and an intermediate CFOP path: direct cross, intuitive F2L
+    and a 4-look last layer (2-look OLL + 2-look PLL); 2x2 (3 steps); 4x4 and 5x5 reduction;
+    notation for every size.
+  - A "Scramble" page that generates random scrambles for 2x2 to 5x5 and can show them on the cube.
   - Every case has a top-view diagram and a 3D replay with play, pause, step, jump-to-move
     and speeds from 0.25x to 3x.
   - Repeated algorithms are shown once, with ×n.
